@@ -1,0 +1,4634 @@
+{
+  "code": 200,
+  "message": "",
+  "metadata": {
+    "count": 31,
+    "timezone": "+08:00"
+  },
+  "data": [
+    {
+      "StationID": "C0F9U0",
+      "dts": [
+        {
+          "DataDate": "2026-08-01T00:00:00",
+          "StationPressure": {
+            "Maximum": 1002.3,
+            "MaximumTime": "2026-08-01T00:02:00",
+            "Mean": 1001,
+            "Minimum": 998.9,
+            "MinimumTime": "2026-08-01T15:51:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 35.1,
+            "MaximumTime": "2026-08-01T15:49:00",
+            "Mean": 30.4,
+            "Minimum": 27.6,
+            "MinimumTime": "2026-08-01T03:03:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 87,
+            "MaximumTime": "2026-08-01T01:07:00",
+            "Mean": 72,
+            "Minimum": 49,
+            "MinimumTime": "2026-08-01T13:06:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.4,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 274,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 316,
+            "Maximum": 6.4,
+            "MaximumTime": "2026-08-01T14:13:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-01T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-02T00:00:00",
+          "StationPressure": {
+            "Maximum": 1002,
+            "MaximumTime": "2026-08-02T00:01:00",
+            "Mean": 1000.4,
+            "Minimum": 999.2,
+            "MinimumTime": "2026-08-02T17:06:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.1,
+            "MaximumTime": "2026-08-02T14:24:00",
+            "Mean": 30.3,
+            "Minimum": 28,
+            "MinimumTime": "2026-08-02T04:47:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 87,
+            "MaximumTime": "2026-08-02T23:17:00",
+            "Mean": 70,
+            "Minimum": 48,
+            "MinimumTime": "2026-08-02T14:17:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 300,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 301,
+            "Maximum": 6.8,
+            "MaximumTime": "2026-08-02T13:26:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-02T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-03T00:00:00",
+          "StationPressure": {
+            "Maximum": 1000.5,
+            "MaximumTime": "2026-08-03T00:01:00",
+            "Mean": 998.9,
+            "Minimum": 997.5,
+            "MinimumTime": "2026-08-03T23:41:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.3,
+            "MaximumTime": "2026-08-03T12:16:00",
+            "Mean": 30.3,
+            "Minimum": 27.4,
+            "MinimumTime": "2026-08-03T03:02:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 87,
+            "MaximumTime": "2026-08-03T00:41:00",
+            "Mean": 73,
+            "Minimum": 55,
+            "MinimumTime": "2026-08-03T09:35:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 297,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 303,
+            "Maximum": 8.9,
+            "MaximumTime": "2026-08-03T13:10:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-03T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-04T00:00:00",
+          "StationPressure": {
+            "Maximum": 998.2,
+            "MaximumTime": "2026-08-04T02:25:00",
+            "Mean": 996.7,
+            "Minimum": 994.5,
+            "MinimumTime": "2026-08-04T16:47:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.2,
+            "MaximumTime": "2026-08-04T14:19:00",
+            "Mean": 30.3,
+            "Minimum": 27.9,
+            "MinimumTime": "2026-08-04T06:14:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 88,
+            "MaximumTime": "2026-08-04T06:16:00",
+            "Mean": 74,
+            "Minimum": 56,
+            "MinimumTime": "2026-08-04T14:34:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 145,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 301,
+            "Maximum": 7.7,
+            "MaximumTime": "2026-08-04T14:29:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-04T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-05T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.6,
+            "MaximumTime": "2026-08-05T09:24:00",
+            "Mean": 995.1,
+            "Minimum": 992.7,
+            "MinimumTime": "2026-08-05T16:54:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.2,
+            "MaximumTime": "2026-08-05T15:28:00",
+            "Mean": 30.6,
+            "Minimum": 28,
+            "MinimumTime": "2026-08-05T05:26:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 82,
+            "MaximumTime": "2026-08-05T05:44:00",
+            "Mean": 70,
+            "Minimum": 54,
+            "MinimumTime": "2026-08-05T11:28:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 300,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 298,
+            "Maximum": 6.9,
+            "MaximumTime": "2026-08-05T14:38:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-05T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-06T00:00:00",
+          "StationPressure": {
+            "Maximum": 995.8,
+            "MaximumTime": "2026-08-06T00:01:00",
+            "Mean": 993.1,
+            "Minimum": 990.7,
+            "MinimumTime": "2026-08-06T17:02:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 33.6,
+            "MaximumTime": "2026-08-06T14:15:00",
+            "Mean": 30.5,
+            "Minimum": 28,
+            "MinimumTime": "2026-08-06T02:52:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 81,
+            "MaximumTime": "2026-08-06T23:52:00",
+            "Mean": 71,
+            "Minimum": 59,
+            "MinimumTime": "2026-08-06T12:45:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 294,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 41,
+            "Maximum": 9.3,
+            "MaximumTime": "2026-08-06T16:36:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-06T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-07T00:00:00",
+          "StationPressure": {
+            "Maximum": 992.6,
+            "MaximumTime": "2026-08-07T00:01:00",
+            "Mean": 990.5,
+            "Minimum": 988.4,
+            "MinimumTime": "2026-08-07T16:13:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.5,
+            "MaximumTime": "2026-08-07T12:27:00",
+            "Mean": 31,
+            "Minimum": 28.1,
+            "MinimumTime": "2026-08-07T04:48:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 89,
+            "MaximumTime": "2026-08-07T01:34:00",
+            "Mean": 67,
+            "Minimum": 52,
+            "MinimumTime": "2026-08-07T16:57:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 57,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 304,
+            "Maximum": 9.2,
+            "MaximumTime": "2026-08-07T16:23:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-07T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-08T00:00:00",
+          "StationPressure": {
+            "Maximum": 990.9,
+            "MaximumTime": "2026-08-08T01:15:00",
+            "Mean": 987.8,
+            "Minimum": 985.4,
+            "MinimumTime": "2026-08-08T16:22:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.9,
+            "MaximumTime": "2026-08-08T12:11:00",
+            "Mean": 29.6,
+            "Minimum": 24.4,
+            "MinimumTime": "2026-08-08T02:40:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 99,
+            "MaximumTime": "2026-08-08T03:31:00",
+            "Mean": 71,
+            "Minimum": 47,
+            "MinimumTime": "2026-08-08T12:44:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 309,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 33,
+            "Maximum": 10.8,
+            "MaximumTime": "2026-08-08T02:33:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 36.5,
+            "HourlyMaximum": 27.5,
+            "HourlyMaximumTime": "2026-08-08T03:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-09T00:00:00",
+          "StationPressure": {
+            "Maximum": 986,
+            "MaximumTime": "2026-08-09T00:16:00",
+            "Mean": 983,
+            "Minimum": 980.3,
+            "MinimumTime": "2026-08-09T15:28:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 28.6,
+            "MaximumTime": "2026-08-09T00:01:00",
+            "Mean": 26.5,
+            "Minimum": 24.9,
+            "MinimumTime": "2026-08-09T01:54:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 96,
+            "MaximumTime": "2026-08-09T05:48:00",
+            "Mean": 87,
+            "Minimum": 73,
+            "MinimumTime": "2026-08-10T00:00:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 139,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 147,
+            "Maximum": 5.9,
+            "MaximumTime": "2026-08-09T14:23:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 50,
+            "HourlyMaximum": 10,
+            "HourlyMaximumTime": "2026-08-09T06:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-10T00:00:00",
+          "StationPressure": {
+            "Maximum": 989.7,
+            "MaximumTime": "2026-08-10T22:30:00",
+            "Mean": 985,
+            "Minimum": 981.4,
+            "MinimumTime": "2026-08-10T02:19:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 33.3,
+            "MaximumTime": "2026-08-10T11:15:00",
+            "Mean": 30,
+            "Minimum": 27.9,
+            "MinimumTime": "2026-08-10T00:47:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 76,
+            "MaximumTime": "2026-08-10T06:57:00",
+            "Mean": 69,
+            "Minimum": 58,
+            "MinimumTime": "2026-08-10T11:09:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.7,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 143,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 145,
+            "Maximum": 7.6,
+            "MaximumTime": "2026-08-10T11:01:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-10T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-11T00:00:00",
+          "StationPressure": {
+            "Maximum": 993.1,
+            "MaximumTime": "2026-08-11T23:20:00",
+            "Mean": 990.7,
+            "Minimum": 988.8,
+            "MinimumTime": "2026-08-11T01:32:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 35.3,
+            "MaximumTime": "2026-08-11T13:22:00",
+            "Mean": 31,
+            "Minimum": 28,
+            "MinimumTime": "2026-08-11T06:38:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 82,
+            "MaximumTime": "2026-08-11T22:15:00",
+            "Mean": 70,
+            "Minimum": 54,
+            "MinimumTime": "2026-08-11T14:19:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.9,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 275,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 267,
+            "Maximum": 8.1,
+            "MaximumTime": "2026-08-11T14:27:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-11T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-12T00:00:00",
+          "StationPressure": {
+            "Maximum": 993.9,
+            "MaximumTime": "2026-08-12T23:49:00",
+            "Mean": 992.5,
+            "Minimum": 991,
+            "MinimumTime": "2026-08-12T16:04:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.5,
+            "MaximumTime": "2026-08-12T11:20:00",
+            "Mean": 30.8,
+            "Minimum": 28.2,
+            "MinimumTime": "2026-08-12T05:39:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 86,
+            "MaximumTime": "2026-08-12T23:19:00",
+            "Mean": 73,
+            "Minimum": 58,
+            "MinimumTime": "2026-08-12T11:13:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 137,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 265,
+            "Maximum": 8.1,
+            "MaximumTime": "2026-08-12T15:08:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-12T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-13T00:00:00",
+          "StationPressure": {
+            "Maximum": 995.7,
+            "MaximumTime": "2026-08-13T22:37:00",
+            "Mean": 993.9,
+            "Minimum": 991.9,
+            "MinimumTime": "2026-08-13T15:59:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.8,
+            "MaximumTime": "2026-08-13T14:42:00",
+            "Mean": 30.6,
+            "Minimum": 26.4,
+            "MinimumTime": "2026-08-13T06:01:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 91,
+            "MaximumTime": "2026-08-13T06:03:00",
+            "Mean": 73,
+            "Minimum": 55,
+            "MinimumTime": "2026-08-13T14:41:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 281,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 250,
+            "Maximum": 6.7,
+            "MaximumTime": "2026-08-13T15:07:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-13T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-14T00:00:00",
+          "StationPressure": {
+            "Maximum": 997.2,
+            "MaximumTime": "2026-08-14T23:52:00",
+            "Mean": 995.7,
+            "Minimum": 994.2,
+            "MinimumTime": "2026-08-14T14:46:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 35.5,
+            "MaximumTime": "2026-08-14T15:39:00",
+            "Mean": 30.8,
+            "Minimum": 27.8,
+            "MinimumTime": "2026-08-14T05:31:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 85,
+            "MaximumTime": "2026-08-14T05:01:00",
+            "Mean": 70,
+            "Minimum": 52,
+            "MinimumTime": "2026-08-14T14:14:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.6,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 148,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 271,
+            "Maximum": 7.5,
+            "MaximumTime": "2026-08-14T14:02:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-14T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-15T00:00:00",
+          "StationPressure": {
+            "Maximum": 998.1,
+            "MaximumTime": "2026-08-15T08:37:00",
+            "Mean": 996.4,
+            "Minimum": 994.9,
+            "MinimumTime": "2026-08-15T18:47:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.3,
+            "MaximumTime": "2026-08-15T11:34:00",
+            "Mean": 29.5,
+            "Minimum": 27.3,
+            "MinimumTime": "2026-08-15T12:49:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 89,
+            "MaximumTime": "2026-08-15T12:52:00",
+            "Mean": 74,
+            "Minimum": 56,
+            "MinimumTime": "2026-08-15T11:17:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.7,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 273,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 256,
+            "Maximum": 9.3,
+            "MaximumTime": "2026-08-15T12:20:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 1.5,
+            "HourlyMaximum": 1,
+            "HourlyMaximumTime": "2026-08-15T13:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-16T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.3,
+            "MaximumTime": "2026-08-16T00:01:00",
+            "Mean": 995,
+            "Minimum": 992.7,
+            "MinimumTime": "2026-08-16T14:46:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.3,
+            "MaximumTime": "2026-08-16T12:32:00",
+            "Mean": 28.6,
+            "Minimum": 25.5,
+            "MinimumTime": "2026-08-16T18:12:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 98,
+            "MaximumTime": "2026-08-16T16:25:00",
+            "Mean": 81,
+            "Minimum": 59,
+            "MinimumTime": "2026-08-16T12:15:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.4,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 129,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 153,
+            "Maximum": 7.2,
+            "MaximumTime": "2026-08-16T15:44:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 82.5,
+            "HourlyMaximum": 28,
+            "HourlyMaximumTime": "2026-08-16T17:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-17T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.3,
+            "MaximumTime": "2026-08-17T08:14:00",
+            "Mean": 995,
+            "Minimum": 993.1,
+            "MinimumTime": "2026-08-17T15:25:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.1,
+            "MaximumTime": "2026-08-17T15:11:00",
+            "Mean": 29.9,
+            "Minimum": 26.4,
+            "MinimumTime": "2026-08-17T02:34:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 93,
+            "MaximumTime": "2026-08-17T00:24:00",
+            "Mean": 78,
+            "Minimum": 57,
+            "MinimumTime": "2026-08-17T15:07:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.3,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 304,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 303,
+            "Maximum": 7.4,
+            "MaximumTime": "2026-08-17T13:19:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-17T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-18T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.1,
+            "MaximumTime": "2026-08-18T22:35:00",
+            "Mean": 994.7,
+            "Minimum": 993.5,
+            "MinimumTime": "2026-08-18T16:07:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.7,
+            "MaximumTime": "2026-08-18T15:50:00",
+            "Mean": 31,
+            "Minimum": 27.8,
+            "MinimumTime": "2026-08-18T06:02:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 88,
+            "MaximumTime": "2026-08-18T00:01:00",
+            "Mean": 73,
+            "Minimum": 60,
+            "MinimumTime": "2026-08-18T15:01:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.4,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 303,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 272,
+            "Maximum": 5.6,
+            "MaximumTime": "2026-08-18T13:10:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-18T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-19T00:00:00",
+          "StationPressure": {
+            "Maximum": 997.3,
+            "MaximumTime": "2026-08-19T22:20:00",
+            "Mean": 996.1,
+            "Minimum": 993.9,
+            "MinimumTime": "2026-08-19T15:07:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 33.5,
+            "MaximumTime": "2026-08-19T11:02:00",
+            "Mean": 29,
+            "Minimum": 24.7,
+            "MinimumTime": "2026-08-19T18:26:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 93,
+            "MaximumTime": "2026-08-19T17:00:00",
+            "Mean": 78,
+            "Minimum": 61,
+            "MinimumTime": "2026-08-19T10:55:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.3,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 133,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 62,
+            "Maximum": 9.7,
+            "MaximumTime": "2026-08-19T16:18:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 13,
+            "HourlyMaximum": 5,
+            "HourlyMaximumTime": "2026-08-19T17:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-20T00:00:00",
+          "StationPressure": {
+            "Maximum": 997.8,
+            "MaximumTime": "2026-08-20T20:55:00",
+            "Mean": 996.9,
+            "Minimum": 995.9,
+            "MinimumTime": "2026-08-20T16:20:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 32.6,
+            "MaximumTime": "2026-08-20T11:31:00",
+            "Mean": 28.1,
+            "Minimum": 25.7,
+            "MinimumTime": "2026-08-20T02:47:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 89,
+            "MaximumTime": "2026-08-20T00:22:00",
+            "Mean": 78,
+            "Minimum": 60,
+            "MinimumTime": "2026-08-20T11:32:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 283,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 267,
+            "Maximum": 10.1,
+            "MaximumTime": "2026-08-20T11:53:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-20T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-21T00:00:00",
+          "StationPressure": {
+            "Maximum": 997.4,
+            "MaximumTime": "2026-08-21T00:08:00",
+            "Mean": 995.7,
+            "Minimum": 993.7,
+            "MinimumTime": "2026-08-21T15:34:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 32.1,
+            "MaximumTime": "2026-08-21T12:15:00",
+            "Mean": 28.7,
+            "Minimum": 26.5,
+            "MinimumTime": "2026-08-21T05:28:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 89,
+            "MaximumTime": "2026-08-21T19:49:00",
+            "Mean": 77,
+            "Minimum": 63,
+            "MinimumTime": "2026-08-21T10:39:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.5,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 270,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 264,
+            "Maximum": 7.4,
+            "MaximumTime": "2026-08-21T16:41:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0,
+            "HourlyMaximum": 0,
+            "HourlyMaximumTime": "2026-08-21T01:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-22T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.2,
+            "MaximumTime": "2026-08-22T09:15:00",
+            "Mean": 994.8,
+            "Minimum": 993.6,
+            "MinimumTime": "2026-08-22T14:13:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 30.4,
+            "MaximumTime": "2026-08-22T14:13:00",
+            "Mean": 26.7,
+            "Minimum": 24.9,
+            "MinimumTime": "2026-08-22T23:24:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 97,
+            "MaximumTime": "2026-08-22T09:41:00",
+            "Mean": 87,
+            "Minimum": 74,
+            "MinimumTime": "2026-08-22T14:12:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.3,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 145,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 254,
+            "Maximum": 5.7,
+            "MaximumTime": "2026-08-22T08:08:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 16.5,
+            "HourlyMaximum": 6.5,
+            "HourlyMaximumTime": "2026-08-22T10:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-23T00:00:00",
+          "StationPressure": {
+            "Maximum": 995.3,
+            "MaximumTime": "2026-08-23T00:01:00",
+            "Mean": 993,
+            "Minimum": 991.2,
+            "MinimumTime": "2026-08-23T16:52:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 31.7,
+            "MaximumTime": "2026-08-23T10:49:00",
+            "Mean": 27.2,
+            "Minimum": 25.1,
+            "MinimumTime": "2026-08-23T00:01:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 96,
+            "MaximumTime": "2026-08-23T23:35:00",
+            "Mean": 86,
+            "Minimum": 63,
+            "MinimumTime": "2026-08-23T09:44:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.2,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 274,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 283,
+            "Maximum": 7.3,
+            "MaximumTime": "2026-08-23T11:48:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 19.5,
+            "HourlyMaximum": 11,
+            "HourlyMaximumTime": "2026-08-23T15:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-24T00:00:00",
+          "StationPressure": {
+            "Maximum": 996.5,
+            "MaximumTime": "2026-08-24T23:59:00",
+            "Mean": 994.2,
+            "Minimum": 991.8,
+            "MinimumTime": "2026-08-24T03:18:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 28.3,
+            "MaximumTime": "2026-08-24T11:42:00",
+            "Mean": 26.1,
+            "Minimum": 24.7,
+            "MinimumTime": "2026-08-24T01:37:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 98,
+            "MaximumTime": "2026-08-24T03:37:00",
+            "Mean": 91,
+            "Minimum": 80,
+            "MinimumTime": "2026-08-24T11:22:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 0.9,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 156,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 144,
+            "Maximum": 5.9,
+            "MaximumTime": "2026-08-24T12:48:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 37.5,
+            "HourlyMaximum": 7,
+            "HourlyMaximumTime": "2026-08-24T02:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-25T00:00:00",
+          "StationPressure": {
+            "Maximum": 998.9,
+            "MaximumTime": "2026-08-25T21:06:00",
+            "Mean": 997.6,
+            "Minimum": 995.6,
+            "MinimumTime": "2026-08-25T02:42:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 27,
+            "MaximumTime": "2026-08-25T11:36:00",
+            "Mean": 25.8,
+            "Minimum": 23.7,
+            "MinimumTime": "2026-08-25T06:26:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 98,
+            "MaximumTime": "2026-08-25T05:03:00",
+            "Mean": 94,
+            "Minimum": 88,
+            "MinimumTime": "2026-08-25T11:19:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 0.8,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 134,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 143,
+            "Maximum": 3.9,
+            "MaximumTime": "2026-08-25T01:34:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 50,
+            "HourlyMaximum": 12.5,
+            "HourlyMaximumTime": "2026-08-25T07:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-26T00:00:00",
+          "StationPressure": {
+            "Maximum": 998.5,
+            "MaximumTime": "2026-08-26T00:04:00",
+            "Mean": 997.4,
+            "Minimum": 995.6,
+            "MinimumTime": "2026-08-26T14:53:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 32.8,
+            "MaximumTime": "2026-08-26T13:18:00",
+            "Mean": 27.9,
+            "Minimum": 24.6,
+            "MinimumTime": "2026-08-26T04:36:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 97,
+            "MaximumTime": "2026-08-26T02:30:00",
+            "Mean": 83,
+            "Minimum": 63,
+            "MinimumTime": "2026-08-26T10:36:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.2,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 273,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 272,
+            "Maximum": 6.9,
+            "MaximumTime": "2026-08-26T15:27:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 19.5,
+            "HourlyMaximum": 19.5,
+            "HourlyMaximumTime": "2026-08-26T21:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-27T00:00:00",
+          "StationPressure": {
+            "Maximum": 997.6,
+            "MaximumTime": "2026-08-27T08:41:00",
+            "Mean": 995.8,
+            "Minimum": 993.7,
+            "MinimumTime": "2026-08-27T16:50:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 31,
+            "MaximumTime": "2026-08-27T11:51:00",
+            "Mean": 27.9,
+            "Minimum": 25.3,
+            "MinimumTime": "2026-08-27T06:27:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 96,
+            "MaximumTime": "2026-08-27T06:39:00",
+            "Mean": 84,
+            "Minimum": 71,
+            "MinimumTime": "2026-08-27T16:32:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.4,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 147,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 146,
+            "Maximum": 6.9,
+            "MaximumTime": "2026-08-27T17:05:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 1.5,
+            "HourlyMaximum": 1,
+            "HourlyMaximumTime": "2026-08-27T07:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-28T00:00:00",
+          "StationPressure": {
+            "Maximum": 994.9,
+            "MaximumTime": "2026-08-28T00:01:00",
+            "Mean": 992.8,
+            "Minimum": 990.9,
+            "MinimumTime": "2026-08-28T15:12:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 29.5,
+            "MaximumTime": "2026-08-28T11:24:00",
+            "Mean": 27.9,
+            "Minimum": 26.7,
+            "MinimumTime": "2026-08-28T03:36:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 89,
+            "MaximumTime": "2026-08-28T23:21:00",
+            "Mean": 83,
+            "Minimum": 74,
+            "MinimumTime": "2026-08-28T09:37:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.9,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 141,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 166,
+            "Maximum": 8.1,
+            "MaximumTime": "2026-08-28T15:41:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 2,
+            "HourlyMaximum": 1,
+            "HourlyMaximumTime": "2026-08-28T13:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-29T00:00:00",
+          "StationPressure": {
+            "Maximum": 994.9,
+            "MaximumTime": "2026-08-29T23:37:00",
+            "Mean": 993.1,
+            "Minimum": 991.2,
+            "MinimumTime": "2026-08-29T15:06:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 34.6,
+            "MaximumTime": "2026-08-29T12:31:00",
+            "Mean": 29.4,
+            "Minimum": 25.5,
+            "MinimumTime": "2026-08-29T05:46:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 94,
+            "MaximumTime": "2026-08-29T04:16:00",
+            "Mean": 77,
+            "Minimum": 57,
+            "MinimumTime": "2026-08-29T12:31:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.4,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 248,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 266,
+            "Maximum": 8.2,
+            "MaximumTime": "2026-08-29T14:05:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 0.5,
+            "HourlyMaximum": 0.5,
+            "HourlyMaximumTime": "2026-08-29T22:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-30T00:00:00",
+          "StationPressure": {
+            "Maximum": 994.8,
+            "MaximumTime": "2026-08-30T00:01:00",
+            "Mean": 993.7,
+            "Minimum": 992.4,
+            "MinimumTime": "2026-08-30T13:59:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 32.1,
+            "MaximumTime": "2026-08-30T09:05:00",
+            "Mean": 27.4,
+            "Minimum": 24,
+            "MinimumTime": "2026-08-30T15:25:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 98,
+            "MaximumTime": "2026-08-30T15:19:00",
+            "Mean": 86,
+            "Minimum": 68,
+            "MinimumTime": "2026-08-30T09:58:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.2,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 297,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 253,
+            "Maximum": 9.8,
+            "MaximumTime": "2026-08-30T14:47:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 34.5,
+            "HourlyMaximum": 16,
+            "HourlyMaximumTime": "2026-08-30T16:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        },
+        {
+          "DataDate": "2026-08-31T00:00:00",
+          "StationPressure": {
+            "Maximum": 993.8,
+            "MaximumTime": "2026-08-31T22:22:00",
+            "Mean": 992.8,
+            "Minimum": 991.4,
+            "MinimumTime": "2026-08-31T14:18:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "AirTemperature": {
+            "Maximum": 32.4,
+            "MaximumTime": "2026-08-31T12:16:00",
+            "Mean": 26.9,
+            "Minimum": 24.8,
+            "MinimumTime": "2026-08-31T23:05:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "RelativeHumidity": {
+            "Maximum": 96,
+            "MaximumTime": "2026-08-31T04:30:00",
+            "Mean": 86,
+            "Minimum": 64,
+            "MinimumTime": "2026-08-31T12:05:00",
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Meanf": 0,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "WindSpeed": {
+            "Mean": 1.1,
+            "Meanf": 0
+          },
+          "WindDirection": {
+            "Prevailing": 268,
+            "Prevailingf": 0
+          },
+          "PeakGust": {
+            "Direction": 310,
+            "Maximum": 5.2,
+            "MaximumTime": "2026-08-31T14:36:00",
+            "Directionf": 0,
+            "Maximumf": 0,
+            "MaximumTimef": 0
+          },
+          "Precipitation": {
+            "Accumulation": 4,
+            "HourlyMaximum": 2,
+            "HourlyMaximumTime": "2026-08-31T23:00:00",
+            "MeltFlag": 0,
+            "Accumulationf": 0,
+            "HourlyMaximumf": 0,
+            "HourlyMaximumTimef": 0,
+            "MeltFlagf": null
+          },
+          "SunshineDuration": {
+            "Total": null,
+            "Totalf": 24
+          },
+          "GlobalSolarRadiation": {
+            "Accumulation": null,
+            "HourlyMaximum": null,
+            "HourlyMaximumTime": null,
+            "Accumulationf": 24,
+            "HourlyMaximumf": 24,
+            "HourlyMaximumTimef": 24
+          },
+          "SoilTemperatureAt0cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt5cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt10cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt20cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt50cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          },
+          "SoilTemperatureAt100cm": {
+            "Mean": null,
+            "Maximum": null,
+            "MaximumTime": null,
+            "Minimum": null,
+            "MinimumTime": null,
+            "Meanf": 24,
+            "Maximumf": null,
+            "MaximumTimef": null,
+            "Minimumf": null,
+            "MinimumTimef": null
+          }
+        }
+      ]
+    }
+  ]
+}

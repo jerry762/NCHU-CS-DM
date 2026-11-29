@@ -1,0 +1,27 @@
+{
+  "dataset_version": "1.0",
+  "start_date": "2025-11-01",
+  "end_date": "2026-10-31",
+  "days": 365,
+  "aq_stations": 6,
+  "weather_stations": 5,
+  "columns": 17,
+  "pm25_status_counts": {
+    "valid": 2090,
+    "missing": 75,
+    "invalid": 25
+  },
+  "scope": "overall",
+  "group": "all",
+  "expected_rows": 2190,
+  "weather_valid_rows": 2180,
+  "pm25_valid_rows": 2090,
+  "complete_rows": 2080,
+  "incomplete_rows": 110,
+  "complete_rate": 0.9497716894977168,
+  "temperature_missing_rows": 2,
+  "humidity_missing_rows": 2,
+  "rainfall_missing_rows": 1,
+  "wind_speed_missing_rows": 10,
+  "pm25_missing_rows": 100
+}
