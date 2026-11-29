@@ -1,6 +1,6 @@
-# 結合氣象與空氣品質歷史資料之時空關聯分析與污染型態探勘
+# Spatiotemporal Association Analysis and Pollution Pattern Mining Using Historical Meteorological and Air Quality Data
 
-**Spatiotemporal Association Analysis and Pollution Pattern Mining Using Historical Weather and Air Quality Data**
+**Project Name: 結合氣象與空氣品質歷史資料之時空關聯分析與污染型態探勘**
 
 NCHU CS ｜ DM（Data Mining）Final Project
 
