@@ -212,9 +212,10 @@ merged = merged.merge(weather_daily, on=["weather_station_id", "date"],
 ```text
 NCHU-CS-DM/
 ├── README.md
-├── requirements-spatial.txt
+├── requirements.txt
+|── requirements-lock.txt                  # Fixed Version Packages
 |── temp/
-|   |── README_PM25.md                     # 舊版收集說明（若保留）
+|   |── README_PM25.md                     # 舊版收集說明（若保留
 |   |── README_PREPROCESSING.md            # 前處理技術說明
 |   |── README                             # 舊README.md
 |   |── DM_FinalProject_Proposal.pdf       # Final Proposal Report
@@ -280,7 +281,7 @@ NCHU-CS-DM/
 
 ### Requirements
 
-正式前處理已於 Windows / Python 3.12 環境執行成功。現有 `requirements-spatial.txt` 包含：
+正式前處理已於 Windows / Python 3.12 環境執行成功。現有 `requirements.txt` 包含：
 
 | Package | Purpose |
 | --- | --- |
@@ -290,7 +291,7 @@ NCHU-CS-DM/
 | requests | 氣象與空品 HTTP 資料收集 |
 | scikit-learn | 已列於依賴；供後續模型分析 |
 
-目前依賴檔未鎖定套件版本；如需精確重現環境，可在正式環境額外保存 `python -m pip freeze > requirements-lock.txt`。
+如需精確重現環境，可在正式環境額外保存 `python -m pip freeze > requirements-lock.txt`。
 
 ### Windows (PowerShell)
 
@@ -300,7 +301,7 @@ NCHU-CS-DM/
 python --version
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-spatial.txt
+python -m pip install -r requirements-lock.txt
 ```
 
 若 PowerShell 禁止啟用腳本，可不啟用 venv，直接使用 `.\.venv\Scripts\python.exe` 取代以下的 `python` 命令。
@@ -310,7 +311,7 @@ python -m pip install -r requirements-spatial.txt
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-spatial.txt
+python -m pip install -r requirements-lock.txt
 ```
 
 跨平台環境的完整端到端正式執行尚未全部驗證；文字檔讀寫應明確指定 UTF-8 / UTF-8-SIG。
@@ -322,7 +323,7 @@ python -m pip install -r requirements-spatial.txt
 確認兩份 config、`data/interim/station_mapping.csv`、60 份氣象 CSV 及 12 份 PM2.5 JSON 皆已存在。若已有這些資料，無須重新下載或重算配對。
 
 ```powershell
-python -m pip install -r requirements-spatial.txt
+python -m pip install -r requirements-lock.txt
 python -m unittest discover -s tests -p test_preprocessing_pipeline.py -v
 python src/preprocessing/pipeline.py
 Get-Content data/processed/dataset_summary.json
@@ -676,7 +677,7 @@ python -m unittest discover -s tests -p test_preprocessing_pipeline.py -v
 | 氣象完整率不足 | 查看 `weather_quality_report.csv`，重新驗證氣象資料及候選站。 |
 | `JSON and CSV region mappings disagree` | 以 `region_mapping.csv` 為準，修正或移除 JSON 中不一致的重複設定。 |
 | HTTP 401 / 403 / 429 | 檢查權限、服務狀態與使用限制，必要時改用官方網站下載。 |
-| `ModuleNotFoundError` | 確認 Python Interpreter / venv，重新安裝 `requirements-spatial.txt`。 |
+| `ModuleNotFoundError` | 確認 Python Interpreter / venv，重新安裝 `requirements-lock.txt`。 |
 | 完整率非 100% 但 Validation PASS | 正式資料容許缺失觀測；PASS 表示資料結構與處理邏輯通過驗證，而非所有觀測皆存在。 |
 
 ## 13. Future Work
@@ -716,14 +717,6 @@ python -m unittest discover -s tests -p test_preprocessing_pipeline.py -v
 - [ ] 依資料使用條款確認對外分享範圍，完成 Git release/tag（若尚未建立）。
 - [ ] 完成 EDA、Mining、Evaluation。
 
-建議 Git 版本標記（執行前先檢查 `git status` 並確認資料再發布權限）：
-
-```bash
-git status
-git add README.md config/ src/preprocessing/ tests/ requirements-spatial.txt
-git commit -m "Document integrated dataset v1.0 and preprocessing pipeline"
-git tag -a dataset-v1.0 -m "Integrated weather and PM2.5 dataset v1.0"
-```
 
 組內交付建議包含兩份正式 CSV、`dataset_summary.json`、`dataset_quality_report.csv`、`station_mapping.csv`、兩份 config 及本 README。若原始資料不放 Git，請透過組內共享位置保存並記錄來源、下載日期及版本。不要提交 API key、`.env`、`.venv/`、`__pycache__/` 等本機或敏感檔案。
 
