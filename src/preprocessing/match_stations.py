@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.metrics.pairwise import haversine_distances
+from station_selection import selected_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 EARTH_RADIUS_KM = 6371.0
@@ -28,6 +29,7 @@ def main():
     aq = pd.read_csv(out / 'taichung_aq_stations.csv', dtype={'aq_station_id': 'string'})
     weather = pd.read_csv(ROOT / 'data/raw/stations/taichung_weather_stations.csv', dtype={'weather_station_id': 'string'})
     validate(aq, 'aq_station_id')
+    aq = aq.loc[aq['aq_station_id'].isin(selected_ids(cfg, aq['aq_station_id']))].copy()
     validate(weather, 'weather_station_id')
     weather['start_date'] = pd.to_datetime(weather['start_date'], errors='raise')
     eligible = weather['station_type'].isin(cfg['weather_station_types']) & weather['start_date'].le(pd.Timestamp(cfg['start_date']))

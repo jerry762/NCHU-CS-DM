@@ -1,0 +1,7 @@
+﻿aq_station_id,aq_station_name,configured,eligible,decision,reasons,relocation_status
+28,豐原,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+29,沙鹿,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+30,大里,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+31,忠明,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+32,西屯,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+88,臺灣大道,False,False,EXCLUDE,no_taichung_observation_in_period;station_type_not_allowed_in_latest_metadata;not_all_months_have_valid_observations;below_completeness_threshold,NOT_VERIFIED

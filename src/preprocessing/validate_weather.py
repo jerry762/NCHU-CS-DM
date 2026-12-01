@@ -76,7 +76,7 @@ def main():
                 break
     final = out / 'station_mapping.csv'
     if len(chosen) == joined['aq_station_id'].nunique():
-        pd.DataFrame(chosen).to_csv(final, index=False, encoding='utf-8-sig')
+        pd.DataFrame(chosen).assign(study_start_date=cfg['start_date'], study_end_date=cfg['end_date']).to_csv(final, index=False, encoding='utf-8-sig')
         print(f'Final mapping created: {len(chosen)} stations')
     else:
         # Do not leave an old mapping that could be mistaken for current output.

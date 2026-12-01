@@ -14,6 +14,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import requests
+from station_selection import selected_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 API = 'https://data.moenv.gov.tw/api/v2/aqx_p_322'
@@ -252,8 +253,7 @@ def main():
             if not sid or sid in stations:
                 raise ValueError('Empty/duplicate station ID in region_mapping.csv')
             stations[sid] = row['aq_station_name']
-    if not stations:
-        raise ValueError('Empty region mapping')
+    stations = {sid: stations[sid] for sid in selected_ids(config, stations)}
     months = list(months_between(start, end))
     if args.month:
         if args.month not in months:

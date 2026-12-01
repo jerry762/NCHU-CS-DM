@@ -1,11 +1,46 @@
 {
   "county": "臺中市",
-  "start_date": "2025-11-01",
-  "end_date": "2026-10-31",
+  "start_date": "2025-01-01",
+  "end_date": "2025-12-31",
   "top_k": 3,
   "max_distance_km": 10.0,
   "min_weather_completeness": 0.95,
-  "weather_station_types": ["署屬有人站", "自動氣象站", "農業站"],
-  "weather_features": ["Temperature", "RH", "Precp", "WS"],
-  "season_mapping": {"1":"Winter","2":"Winter","3":"Spring","4":"Spring","5":"Spring","6":"Summer","7":"Summer","8":"Summer","9":"Autumn","10":"Autumn","11":"Autumn","12":"Winter"}
+  "weather_station_types": [
+    "署屬有人站",
+    "自動氣象站",
+    "農業站"
+  ],
+  "weather_features": [
+    "Temperature",
+    "RH",
+    "Precp",
+    "WS"
+  ],
+  "season_mapping": {
+    "1": "Winter",
+    "2": "Winter",
+    "3": "Spring",
+    "4": "Spring",
+    "5": "Spring",
+    "6": "Summer",
+    "7": "Summer",
+    "8": "Summer",
+    "9": "Autumn",
+    "10": "Autumn",
+    "11": "Autumn",
+    "12": "Winter"
+  },
+  "dataset_version": "1.1",
+  "aq_station_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+  ],
+  "aq_station_types": [
+    "一般站"
+  ],
+  "min_aq_completeness": 0.95,
+  "require_all_months": true
 }

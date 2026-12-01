@@ -26,7 +26,7 @@ def run(root=ROOT):
             target = root/'data'/source.relative_to(temp)
             target.parent.mkdir(parents=True,exist_ok=True)
             source.replace(target)
-    print('[DONE] Integrated Dataset v1.0: data/processed/')
+    print(f"[DONE] Integrated Dataset v{ctx.config.get('dataset_version','1.0')}: data/processed/")
 
 
 def main():

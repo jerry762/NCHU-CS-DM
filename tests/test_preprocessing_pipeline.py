@@ -10,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/preprocessing'))
 from preprocessing_common import Context, read_csv
+from station_selection import selected_ids
 from clean_weather import parse_month
 import pipeline
 import validate_dataset
@@ -80,6 +81,44 @@ class TestPipeline(unittest.TestCase):
         self.assertTrue(df.loc[df.date=='2025-11-11','rainfall_trace'].all())
         pipeline.run(self.root); self.assertEqual(before,path.read_bytes())
 
+    def test_calendar_2025_active_cohort(self):
+        p=self.root/'config/preprocessing.json'
+        cfg=json.loads(p.read_text(encoding='utf-8'))
+        cfg.update(start_date='2025-01-01',end_date='2025-12-31',aq_station_ids=IDS[:5],dataset_version='1.1')
+        p.write_text(json.dumps(cfg),encoding='utf-8')
+        # Old six-station mapping must be rejected, rather than silently reused.
+        with self.assertRaisesRegex(ValueError,'IDs differ'): Context(self.root)
+        m=self.root/'data/interim/station_mapping.csv'
+        mapping=read_csv(m).iloc[:5].copy()
+        mapping.to_csv(m,index=False,encoding='utf-8-sig')
+        with self.assertRaisesRegex(ValueError,'study period mismatch'): Context(self.root)
+        mapping.assign(study_start_date=cfg['start_date'],study_end_date=cfg['end_date']).to_csv(m,index=False,encoding='utf-8-sig')
+        # Generate synthetic 2025 January-October files; keep out-of-period 2026 files.
+        for month in range(1,11):
+            old=f'2026-{month:02}'; new=f'2025-{month:02}'
+            for wid in set(WIDS):
+                folder=self.root/'data/raw/weather'
+                (folder/f'{wid}-{new}.csv').write_bytes((folder/f'{wid}-{old}.csv').read_bytes())
+            folder=self.root/'data/raw/air_quality'
+            records=json.loads((folder/f'pm25_{old}.json').read_text(encoding='utf-8'))
+            for record in records: record['monitordate']=record['monitordate'].replace(old,new,1)
+            (folder/f'pm25_{new}.json').write_text(json.dumps(records),encoding='utf-8')
+        pipeline.run(self.root)
+        df=read_csv(self.root/'data/processed/integrated_dataset.csv')
+        self.assertEqual(df.shape,(1825,17))
+        self.assertEqual(set(df.aq_station_id),set(IDS[:5]))
+        self.assertEqual(df.date.min(),'2025-01-01'); self.assertEqual(df.date.max(),'2025-12-31')
+        self.assertEqual(df.groupby('season').size().to_dict(),{'Spring':460,'Summer':460,'Autumn':455,'Winter':450})
+        self.assertEqual(df.groupby('region').size().to_dict(),{'Suburban':1095,'Urban':730})
+        summary=json.loads((self.root/'data/processed/dataset_summary.json').read_text(encoding='utf-8'))
+        self.assertEqual(summary['dataset_version'],'1.1')
+        self.assertEqual(len(read_csv(self.root/'config/region_mapping.csv')),6)
+
+    def test_invalid_active_cohort(self):
+        for ids in ([],['28','28'],['999'],[28], '28'):
+            with self.subTest(ids=ids), self.assertRaises(ValueError): selected_ids({'aq_station_ids':ids},IDS)
+        self.assertEqual(selected_ids({},IDS),sorted(IDS))
+
     def test_conflicts_quarantined(self):
         path=self.root/'data/raw/air_quality/pm25_2025-11.json'
         data=json.loads(path.read_text(encoding="utf-8")); data.append(obs('28','2025-11-01','999')); path.write_text(json.dumps(data),encoding='utf-8')
@@ -126,4 +165,3 @@ class TestPipeline(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
-

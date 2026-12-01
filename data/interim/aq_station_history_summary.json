@@ -1,0 +1,270 @@
+{
+  "status": "PASS",
+  "study_start": "2025-01-01",
+  "study_end": "2025-12-31",
+  "county": "臺中市",
+  "expected_months": 12,
+  "min_completeness": 0.95,
+  "aq_station_types": [
+    "一般站"
+  ],
+  "require_all_months": true,
+  "audit_schema_version": "2.1",
+  "expected_days": 365,
+  "configured_valid_days": 1796,
+  "latest_metadata_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "88"
+  ],
+  "historical_taichung_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+  ],
+  "common_station_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+  ],
+  "configured_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+  ],
+  "eligible_ids": [
+    "28",
+    "29",
+    "30",
+    "31",
+    "32"
+  ],
+  "historical_only_ids": [],
+  "latest_only_ids": [
+    "88"
+  ],
+  "unexpected_historical_ids": [],
+  "review_reasons": [],
+  "identity_anomaly_rows": 56,
+  "unresolved_identity_ids": [],
+  "identity_anomaly_resolution_counts": {
+    "HISTORICAL_NON_TAICHUNG_EVIDENCE": 56
+  },
+  "historical_coordinates_status": "NOT_VERIFIED",
+  "commissioning_decommissioning_dates_status": "NOT_VERIFIED",
+  "archive_scope_note": "Other-county records are a sanity check, not proof of complete source coverage.",
+  "station_type_note": "Station type is from the supplied current metadata snapshot, not independently verified for the historical period.",
+  "inputs": {
+    "config_sha256": "ef85c93e28cf63fbda7a87897ad38bf2d461ac35f6d27dca00c20ed1aafd9c62",
+    "metadata_sha256": "4468bf12f298708e97e746dfadd3f819f07f00d0c889450304c17a8e26194494"
+  },
+  "archives": [
+    {
+      "month": "2025-01",
+      "file": "pm25_2025-01.json",
+      "sha256": "162c548153f8a599b9caf99652151e1b89904f13240934a903a7ce8986f44c8a",
+      "raw_rows": 2440,
+      "all_station_ids": 79,
+      "non_taichung_station_ids": 74,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-02",
+      "file": "pm25_2025-02.json",
+      "sha256": "73cf91e102ef0c56827545d0ffb75c3b3d3f0c07dde014a20ca0f72289ba0fc9",
+      "raw_rows": 2133,
+      "all_station_ids": 79,
+      "non_taichung_station_ids": 74,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-03",
+      "file": "pm25_2025-03.json",
+      "sha256": "aaaf899428db17e0c52fc6f493b0f7896a328cdae85cfa625c3ac9cd5f74b44e",
+      "raw_rows": 2449,
+      "all_station_ids": 79,
+      "non_taichung_station_ids": 74,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-04",
+      "file": "pm25_2025-04.json",
+      "sha256": "1824227ce2475f2289872a78ae5dd6ae14ecbf2e2c8bb8980bbf1e71f3705ee5",
+      "raw_rows": 4738,
+      "all_station_ids": 79,
+      "non_taichung_station_ids": 74,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-05",
+      "file": "pm25_2025-05.json",
+      "sha256": "ca67ddca0f003f47afa19ee75d63cc0de20ce866da3269e92f1e072a1536f074",
+      "raw_rows": 5148,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-06",
+      "file": "pm25_2025-06.json",
+      "sha256": "05b33564d2cf917136c34b66c49e55e545e3d9336619e130be8500efd3354898",
+      "raw_rows": 7020,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-07",
+      "file": "pm25_2025-07.json",
+      "sha256": "a54993479894b0b9cf2395f5426af57f448fc3f17f1f7ef49d99d7ed86e16db1",
+      "raw_rows": 7254,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-08",
+      "file": "pm25_2025-08.json",
+      "sha256": "318fc8c2bbd2c44e06d568cf9e64ae1e383602f693c357e6e73f61b40a1aee4d",
+      "raw_rows": 7242,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-09",
+      "file": "pm25_2025-09.json",
+      "sha256": "d723b7c8d5c772f79ef547c1fbfc2aee9974e2eb7f3e17e25b7590701c9e51c1",
+      "raw_rows": 7020,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-10",
+      "file": "pm25_2025-10.json",
+      "sha256": "b0531d433f4e68e1a9af59bb5515ff7cac4f4578aef6e01d3a5d16b14d829402",
+      "raw_rows": 7176,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-11",
+      "file": "pm25_2025-11.json",
+      "sha256": "7dad775578079b632b48bf21598fc2b54afd181dcf2c9020415b382d3b3adf55",
+      "raw_rows": 7020,
+      "all_station_ids": 78,
+      "non_taichung_station_ids": 73,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    },
+    {
+      "month": "2025-12",
+      "file": "pm25_2025-12.json",
+      "sha256": "4cf6b6fae7e488b3f4b83498582948da6e05c6ee853f1cf44615623964771532",
+      "raw_rows": 12151,
+      "all_station_ids": 79,
+      "non_taichung_station_ids": 74,
+      "taichung_ids": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "scope_sanity_pass": true
+    }
+  ],
+  "report_sha256": {
+    "aq_station_history_report.csv": "5f1dc00b31c27008a96404c434a4b1b404639a13161ec155894106f440ad1bb9",
+    "aq_station_identity_anomalies.csv": "4f86fbbe23929e3ed8b76c6d77c90e6f05fe7e6100f0427749c9f3c1c09b0778",
+    "aq_station_monthly_coverage.csv": "5585a701ec13cce7192170be8e7d634870a8cbfc4a817a48a4589cd468aa94a0",
+    "aq_station_selection_report.csv": "f86ea26cc25c851c4e1198a56fee6977ab525ac30e4460cbdb596f27326a36e7"
+  }
+}

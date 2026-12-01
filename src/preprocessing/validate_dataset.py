@@ -66,12 +66,14 @@ def run(ctx):
             summarize(col,group,data)
     quality = pd.DataFrame(report)
     missing = df.loc[df[FEATURES].isna().any(axis=1)].copy()
-    missing['missing_features'] = missing[FEATURES].isna().apply(lambda row:';'.join(row.index[row]),axis=1)
+    # An empty missing-row table must still have a valid CSV header.
+    missing['missing_features'] = [';'.join(f for f, flag in zip(FEATURES, flags) if flag)
+                                   for flags in missing[FEATURES].isna().itertuples(index=False, name=None)]
     missing = missing.merge(pm[KEY+['pm25_status']],on=KEY,validate='one_to_one')
     write_csv(quality,ctx.interim/'dataset_quality_report.csv')
     write_csv(missing,ctx.interim/'dataset_missing_rows.csv')
     status_counts = {str(k):int(v) for k,v in pm.pm25_status.value_counts().items()}
-    summary = {'dataset_version':'1.0','start_date':ctx.dates[0],'end_date':ctx.dates[-1],
+    summary = {'dataset_version':str(ctx.config.get('dataset_version','1.0')),'start_date':ctx.dates[0],'end_date':ctx.dates[-1],
                'days':len(ctx.dates),'aq_stations':len(ctx.ids),'weather_stations':len(ctx.weather_ids),
                'columns':len(FINAL_COLUMNS),'pm25_status_counts':status_counts,**report[0]}
     write_json(summary,ctx.processed/'dataset_summary.json')

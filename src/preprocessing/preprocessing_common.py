@@ -6,6 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from station_selection import selected_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 WEATHER_MAP = {'Temperature': 'temperature', 'RH': 'humidity',
@@ -108,6 +109,7 @@ class Context:
         require(bool(self.regions), 'Empty region mapping')
         if 'region_mapping' in c:
             require(c['region_mapping'] == self.regions, 'JSON and CSV region mappings disagree; CSV is authoritative, reconcile or remove the JSON copy')
+        self.regions = {sid: self.regions[sid] for sid in selected_ids(c, self.regions)}
         mapping = read_csv(self.input_interim / 'station_mapping.csv')
         require(set(MAPPING_COLUMNS) <= set(mapping.columns), 'station_mapping.csv missing required columns')
         key_check(mapping, ['aq_station_id'], 'station_mapping.csv')
@@ -117,9 +119,13 @@ class Context:
         for col, lo, hi in [('aq_latitude',-90,90),('aq_longitude',-180,180),('distance_km',0,float(c['max_distance_km']))]:
             mapping[col] = pd.to_numeric(mapping[col], errors='coerce')
             require(mapping[col].between(lo,hi).all(), f'Invalid mapping column: {col}')
+        if 'aq_station_ids' in c:
+            for col, date_value in [('study_start_date', self.dates[0]), ('study_end_date', self.dates[-1])]:
+                require(col in mapping and mapping[col].eq(date_value).all(), 'Station mapping study period mismatch; rerun weather validation')
         if 'quality_status' in mapping:
             require(mapping['quality_status'].eq('pass').all(), 'Station mapping contains unqualified stations')
         if 'aq_station_name' in regions:
+            regions = regions.loc[regions['aq_station_id'].isin(self.regions)]
             names = mapping.set_index('aq_station_id')['aq_station_name']
             require(all(names[s] == n for s,n in zip(regions['aq_station_id'],regions['aq_station_name'])), 'Station names differ between mapping and region CSV')
         self.mapping = mapping[MAPPING_COLUMNS].copy()
