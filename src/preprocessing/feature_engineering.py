@@ -10,7 +10,8 @@ def run(ctx):
     df['month'] = pd.to_datetime(df['date'],format='%Y-%m-%d',errors='raise').dt.month
     df['season'] = df['month'].astype(str).map(ctx.seasons)
     df['region'] = df['aq_station_id'].map(ctx.regions)
-    require(df[['season','region']].notna().all().all(),'Unmapped season/region')
+    df['geographic_region'] = df['aq_station_id'].map(ctx.geographic_regions)
+    require(df[['season','region','geographic_region']].notna().all().all(),'Unmapped season/region')
     df = df[FINAL_COLUMNS].sort_values(['date','aq_station_id']).reset_index(drop=True)
     # Keep NaN values in the full grid; only core analytical features define complete cases.
     complete = df.dropna(subset=FEATURES).reset_index(drop=True)

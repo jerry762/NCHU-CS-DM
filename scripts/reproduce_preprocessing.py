@@ -32,7 +32,9 @@ def input_paths(root, cfg):
     months = { (start+timedelta(days=i)).isoformat()[:7] for i in range((end-start).days+1) }
     raw = root/'data/raw'
     paths = [root/'config/preprocessing.json', root/'config/region_mapping.csv',
-             raw/'stations/aq_stations.json', raw/'stations/taichung_weather_stations.csv']
+             raw/'stations/aq_stations.json', raw/'stations/weather_stations.csv']
+    if (raw/'stations/weather_stations_metadata.json').is_file():
+        paths.append(raw/'stations/weather_stations_metadata.json')
     paths += [raw/'air_quality'/f'pm25_{m}.json' for m in months]
     for folder,ext in [(raw/'weather','csv'), (raw/'weather/api_json','json')]:
         paths += [p for p in folder.glob(f'*.{ext}')
@@ -57,6 +59,8 @@ def run(root=ROOT):
     marker = processed/'reproduction_manifest.json'
     # A failed attempt must not leave a success marker from the previous attempt.
     marker.unlink(missing_ok=True)
+    if cfg.get('region_mapping_confirmed') is not True:
+        raise ValueError('Urban/Suburban mapping not confirmed; review config/region_mapping.csv first')
     before = hashes(root,input_paths(root,cfg))
     stage(root,'validate_aq_station_history.py')
     history = read_json(interim/'aq_station_history_summary.json')
@@ -90,7 +94,7 @@ def run(root=ROOT):
                'dataset_missing_rows.csv','dataset_quality_report.csv','merged_dataset.csv',
                'pm25_cleaning_report.csv','pm25_conflicts.csv','pm25_daily.csv',
                'station_candidates.csv','station_candidates_validated.csv','station_distance_matrix.csv',
-               'station_mapping.csv','taichung_aq_stations.csv','weather_cleaning_report.csv',
+               'station_mapping.csv','selected_aq_stations.csv','weather_cleaning_report.csv',
                'weather_daily.csv','weather_download_list.csv','weather_quality_report.csv']
     outputs = [interim/name for name in reports] + [processed/name for name in
                ['dataset_summary.json','integrated_dataset.csv','integrated_dataset_complete.csv']]

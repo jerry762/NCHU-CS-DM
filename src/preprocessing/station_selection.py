@@ -71,17 +71,29 @@ def selected_ids(config, available):
 
 @dataclass(frozen=True)
 class StationSelectionPolicy:
-    county: str
+    counties: frozenset
     configured_ids: frozenset
     allowed_types: frozenset
     min_completeness: float
     require_all_months: bool
+    historical_exclusions: dict
+
+
+def county_regions(cfg):
+    raw = cfg['county_regions']
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError('county_regions must be a nonempty mapping')
+    result = {}
+    for county, region in raw.items():
+        canonical = county_key(county)
+        if canonical not in _COUNTY_ALIASES or canonical in result or region not in {'North','West','South','East'}:
+            raise ValueError(f'Invalid or duplicate county_regions entry: {county!r}: {region!r}')
+        result[canonical] = region
+    return result
 
 
 def load_selection_policy(cfg):
-    county = county_key(cfg['county'])
-    if county != '臺中市':
-        raise ValueError('This project supports Taichung')
+    counties = frozenset(county_regions(cfg))
     types = cfg['aq_station_types']
     if not isinstance(types, list) or not types or not all(isinstance(t, str) and norm(t) for t in types):
         raise ValueError('aq_station_types must be a nonempty list of names')
@@ -93,9 +105,19 @@ def load_selection_policy(cfg):
     all_months = cfg['require_all_months']
     if not isinstance(all_months, bool):
         raise ValueError('require_all_months must be boolean')
-    return StationSelectionPolicy(county, configured_ids(cfg),
+    ids = configured_ids(cfg)
+    exclusions = cfg.get('historical_exclusions', {})
+    if not isinstance(exclusions, dict):
+        raise ValueError('historical_exclusions must be a mapping')
+    for sid, entry in exclusions.items():
+        if normalize_station_id(sid) != sid or sid in ids or not isinstance(entry, dict):
+            raise ValueError('Invalid historical exclusion ID')
+        if (county_key(entry.get('county')) not in counties or not norm(entry.get('reason')) or
+            any(type(entry.get(k)) is not int or entry[k] < 0 for k in ('valid_days','valid_months'))):
+            raise ValueError(f'Invalid historical exclusion evidence: {sid}')
+    return StationSelectionPolicy(counties, ids,
                                   frozenset(normalize_station_type(t) for t in types),
-                                  float(threshold), all_months)
+                                  float(threshold), all_months, exclusions)
 
 
 @dataclass(frozen=True)
@@ -115,6 +137,7 @@ class StationEvidence:
     expected_days: int
     conflict_days: int
     unresolved_identity: bool
+    historical_counties: tuple = ()
 
     @property
     def completeness(self):
@@ -135,7 +158,7 @@ def evaluate_station(e, policy):
     in_cfg = e.station_id in policy.configured_ids
     allowed = normalize_station_type(e.station_type) in policy.allowed_types
     issues = []
-    if not e.in_historical_county: issues.append('no_taichung_observation_in_period')
+    if not e.in_historical_county: issues.append('no_target_county_observation_in_period')
     if not e.has_metadata: issues.append('missing_latest_metadata')
     elif not e.in_current_county: issues.append('latest_metadata_county_mismatch')
     if not allowed: issues.append('station_type_not_allowed_in_latest_metadata')
@@ -153,6 +176,19 @@ def evaluate_station(e, policy):
     review = (in_cfg != eligible or e.unresolved_identity or
               (e.in_historical_county and bool(identity_issues.intersection(issues))) or
               (e.in_historical_county and allowed and not eligible))
+    # An explicit, evidence-bound historical exception may resolve only a
+    # missing-metadata station which independently fails the coverage policy.
+    # It cannot override eligibility, identity conflicts, or a configured ID.
+    exception = policy.historical_exclusions.get(e.station_id)
+    if (exception and not in_cfg and not eligible and not e.has_metadata and
+        e.in_historical_county and e.county_consistent and e.has_historical_name and
+        not e.unresolved_identity and not e.conflict_days and
+        tuple(e.historical_counties) == (county_key(exception['county']),) and
+        e.valid_days == exception['valid_days'] and e.valid_months == exception['valid_months'] and
+        (e.completeness < policy.min_completeness or
+         (policy.require_all_months and e.valid_months != e.expected_months))):
+        issues.append('documented_historical_exclusion: ' + exception['reason'])
+        review = False
     status = 'REVIEW' if review else ('INCLUDE' if eligible else 'EXCLUDE')
     return StationDecision(e.station_id, in_cfg, eligible, status, tuple(issues))
 
@@ -167,7 +203,12 @@ def validate_fixed_cohort(decisions, policy, historical_ids, current_ids,
     eligible = {d.station_id for d in decisions if d.eligible}
     reasons = []
     if policy.configured_ids != eligible: reasons.append('configured_cohort_differs_from_eligible')
-    if set(historical_ids) - set(current_ids): reasons.append('historical_ids_missing_from_current_city_metadata')
+    acknowledged = {d.station_id for d in decisions if d.status == 'EXCLUDE' and
+                    any(r.startswith('documented_historical_exclusion: ') for r in d.reasons)}
+    if set(historical_ids) - set(current_ids) - acknowledged:
+        reasons.append('historical_ids_missing_from_current_county_metadata')
+    if set(policy.historical_exclusions) != acknowledged:
+        reasons.append('historical_exclusion_evidence_changed_or_missing')
     if any(d.status == 'REVIEW' for d in decisions): reasons.append('station_level_review_needed')
     if not archive_scope_ok: reasons.append('archive_scope_not_supported_by_nonlocal_records')
     if unresolved_identity_ids: reasons.append('unresolved_historical_identity')

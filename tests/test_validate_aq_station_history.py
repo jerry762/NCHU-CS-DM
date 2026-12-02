@@ -22,7 +22,7 @@ class HistoryTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         for p in ['config','data/raw/stations','data/raw/air_quality']:
             (self.root/p).mkdir(parents=True)
-        self.cfg=dict(county='臺中市',start_date='2025-01-01',end_date='2025-12-31',aq_station_ids=['28'],aq_station_types=['一般站'],min_aq_completeness=.95,require_all_months=True)
+        self.cfg=dict(county_regions={'臺中市':'West'},start_date='2025-01-01',end_date='2025-12-31',aq_station_ids=['28'],aq_station_types=['一般站'],min_aq_completeness=.95,require_all_months=True)
         self.meta=[dict(siteid='28',sitename='豐原',siteengname='Fengyuan',county='臺中市',sitetype='一般站'),dict(siteid='88',sitename='臺灣大道',siteengname='Taiwan Avenue',county='臺中市',sitetype='交通站'),dict(siteid='1',sitename='基隆',siteengname='Keelung',county='基隆市',sitetype='一般站')]
         self.save('config/preprocessing.json',self.cfg);self.save('data/raw/stations/aq_stations.json',self.meta)
         months={}
@@ -43,7 +43,7 @@ class HistoryTests(unittest.TestCase):
         with (self.root/'data/interim'/name).open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
 
     def test_full_year_bilingual_dedup_latest_only_and_repeatability(self):
-        s=self.audit(); self.assertEqual(s['status'],'PASS');self.assertEqual(s['historical_taichung_ids'],['28']);self.assertEqual(s['latest_only_ids'],['88'])
+        s=self.audit(); self.assertEqual(s['status'],'PASS');self.assertEqual(s['historical_target_ids'],['28']);self.assertEqual(s['latest_only_ids'],['88'])
         a,b=self.csv('aq_station_history_report.csv'); self.assertEqual((a['valid_days'],a['duplicate_rows'],a['first_observed_date'],a['last_observed_date']),('365','365','2025-01-01','2025-12-31'));self.assertEqual(b['observed_days'],'0');self.assertEqual(b['relocation_status'],'NOT_VERIFIED')
         self.assertEqual(len(self.csv('aq_station_monthly_coverage.csv')),24);self.assertEqual(s,self.audit())
     def test_unknown_historical_id_discovered_even_if_not_in_config_or_metadata(self):
@@ -100,8 +100,8 @@ class HistoryTests(unittest.TestCase):
         self.edit('2025-12',lambda r:r+[self.obs('1','','','2025-12-04')])
         s=self.audit();self.assertEqual(s['status'],'PASS');self.assertEqual(s['identity_anomaly_rows'],1)
         a=self.csv('aq_station_identity_anomalies.csv')[0]
-        self.assertEqual(a['resolution'],'HISTORICAL_NON_TAICHUNG_EVIDENCE')
-        self.assertEqual(s['historical_taichung_ids'],['28'])
+        self.assertEqual(a['resolution'],'HISTORICAL_NON_TARGET_COUNTY_EVIDENCE')
+        self.assertEqual(s['historical_target_ids'],['28'])
     def test_blank_local_identity_preserves_observations(self):
         self.edit('2025-01',lambda r:[dict(x,county='',sitename='') if x['siteid']=='28' and x['monitordate'].startswith('2025-01-01') else x for x in r])
         s=self.audit();self.assertEqual(s['status'],'PASS');self.assertEqual(s['identity_anomaly_rows'],2)
@@ -117,7 +117,7 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(self.csv('aq_station_identity_anomalies.csv')[0]['latest_metadata_county'],'臺南市')
     def test_blank_name_with_local_county_discovers_unknown_station(self):
         self.edit('2025-12',lambda r:r+[self.obs('99','','臺中市','2025-12-04')])
-        s=self.audit();self.assertEqual(s['status'],'REVIEW');self.assertIn('99',s['historical_taichung_ids'])
+        s=self.audit();self.assertEqual(s['status'],'REVIEW');self.assertIn('99',s['historical_target_ids'])
     def test_blank_identity_does_not_hide_conflicting_values(self):
         self.edit('2025-12',lambda r:r+[self.obs('28','','','2025-12-04','999')])
         s=self.audit();self.assertEqual(s['status'],'REVIEW')
@@ -137,7 +137,30 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(summary['status'], 'PASS')
         self.assertEqual(summary['unresolved_identity_ids'], [])
         self.assertEqual(self.csv('aq_station_identity_anomalies.csv')[0]['resolution'],
-                         'HISTORICAL_NON_TAICHUNG_EVIDENCE')
+                         'HISTORICAL_NON_TARGET_COUNTY_EVIDENCE')
+
+    def test_multicounty_discovery_and_county_mismatch(self):
+        self.cfg.update(county_regions={'臺中市':'West','新北市':'North'}, aq_station_ids=['28','2'])
+        self.save('config/preprocessing.json',self.cfg)
+        self.meta.append(dict(siteid='2',sitename='汐止',siteengname='Xizhi',county='新北市',sitetype='一般站'))
+        self.save('data/raw/stations/aq_stations.json',self.meta)
+        for m in range(1,13):
+            self.edit(f'2025-{m:02}',lambda rows:rows+[dict(x,siteid='2',sitename='汐止',county='新北市') for x in rows if x['siteid']=='1'])
+        self.assertEqual(self.audit()['eligible_ids'],['2','28'])
+        self.assertEqual(self.audit()['status'],'PASS')
+        self.edit('2025-01',lambda rows:rows+[self.obs('2','汐止','臺中市','2025-01-01')])
+        self.assertEqual(self.audit()['status'],'REVIEW')
+
+    def test_evidence_bound_historical_exclusion(self):
+        self.edit('2025-01',lambda rows:rows+[self.obs('99','舊站','臺中市','2025-01-01')])
+        self.assertEqual(self.audit()['status'],'REVIEW')
+        self.cfg['historical_exclusions']={'99':{'county':'臺中市','valid_days':1,'valid_months':1,'reason':'Insufficient annual observations'}}
+        self.save('config/preprocessing.json',self.cfg)
+        self.assertEqual(self.audit()['status'],'PASS')
+        self.assertEqual(next(r['decision'] for r in self.csv('aq_station_selection_report.csv') if r['aq_station_id']=='99'),'EXCLUDE')
+        self.edit('2025-01',lambda rows:rows+[self.obs('99','舊站','臺中市','2025-01-02')])
+        self.assertEqual(self.audit()['status'],'REVIEW')
+        self.assertIn('historical_exclusion_evidence_changed_or_missing',self.audit()['review_reasons'])
 
     def test_shared_policy_is_invoked(self):
         from station_selection import evaluate_cohort
@@ -151,7 +174,7 @@ class HistoryTests(unittest.TestCase):
 
 class SelectionPolicyTests(unittest.TestCase):
     def setUp(self):
-        self.policy = load_selection_policy(dict(county='臺中市', aq_station_ids=['28'],
+        self.policy = load_selection_policy(dict(county_regions={'臺中市':'West'}, aq_station_ids=['28'],
             aq_station_types=['一般測站'], min_aq_completeness=.95, require_all_months=True))
         self.evidence = StationEvidence('28', True, True, True, '一般站', 365, True,
             (), True, 12, 12, 365, 365, 0, False)

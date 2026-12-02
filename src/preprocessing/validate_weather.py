@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import pandas as pd
 import numpy as np
+from preprocessing_common import is_rainfall_trace
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -23,7 +24,7 @@ def read_month(path, month, features):
     for feature in features:
         raw = df[feature].str.strip() if feature in df else pd.Series(np.nan, index=df.index)
         if feature == 'Precp':
-            raw = raw.replace({'T': '0', 't': '0'})  # Trace: numerical approximation for QC only
+            raw = raw.mask(raw.map(is_rainfall_trace), '0')  # Same trace policy as cleaning
         result[feature] = pd.to_numeric(raw, errors='coerce').replace([np.inf, -np.inf], np.nan)
     if 'RH' in features:
         result['RH'] = result['RH'].where(result['RH'].between(0, 100))

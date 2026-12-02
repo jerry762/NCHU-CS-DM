@@ -1,247 +1,507 @@
-# Spatiotemporal Association Analysis and Pollution Pattern Mining Using Historical Meteorological and Air Quality Data
+# 結合氣象與空氣品質歷史資料之時空關聯分析與污染型態探勘
 
-**結合氣象與空氣品質歷史資料之時空關聯分析與污染型態探勘**  
-NCHU CS — Data Mining Final Project
+**Spatiotemporal Association Analysis and Pollution Pattern Mining Using Historical Meteorological and Air Quality Data**
 
-**唯一正式前處理流程：`python scripts/reproduce_preprocessing.py`**。本專案包含實際 2025 年封存輸入與已重建的 Integrated Dataset v1.1。EDA、Mining、Evaluation 尚未實作。
+國立中興大學（NCHU）｜資料探勘（Data Mining）期末專題
 
-## 1. 研究範圍
+![Dataset v2.0](https://img.shields.io/badge/Dataset-v2.0-blue) ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue) ![Tests 60 passed](https://img.shields.io/badge/Unit%20Tests-60%2F60%20passed-brightgreen) ![Completeness 98.15%](https://img.shields.io/badge/Completeness-98.15%25-brightgreen)
 
-| 項目 | 設定 |
+> **Current Status — Data Preprocessing Completed**  
+> Integrated Dataset v2.0 的 17 欄正式規格已於 Windows / Python 3.12.10 完成重建、60 項自動化測試及 SHA-256 重現性驗證（2026-12-02）。下一階段為 EDA。Git 發布標籤與剩餘原始月報的獨立稽核尚未確認完成。
+
+| Study Period | AQ Stations | Weather Stations | Full Dataset | Complete-case Dataset | Completeness |
+|---|---:|---:|---:|---:|---:|
+| 2025/01/01–2025/12/31 | 17 | 16 | 6,205 × 17 | 6,090 × 17 | 98.15% |
+
+## Table of Contents
+
+- [1. Project Overview](#1-project-overview)
+- [2. Research Scope](#2-research-scope)
+- [3. Data Sources](#3-data-sources)
+- [4. Preprocessing Methodology](#4-preprocessing-methodology)
+- [5. Repository Structure](#5-repository-structure)
+- [6. Getting Started](#6-getting-started)
+- [7. Dataset and Data Dictionary](#7-dataset-and-data-dictionary)
+- [8. Dataset Quality](#8-dataset-quality)
+- [9. Reproducibility and Testing](#9-reproducibility-and-testing)
+- [10. Analysis Roadmap](#10-analysis-roadmap)
+- [11. Research Limitations](#11-research-limitations)
+- [12. Data Attribution](#12-data-attribution)
+
+## 1. Project Overview
+
+本專題整合中央氣象署歷史氣象觀測與環境部 PM2.5 日均值資料，透過空間對齊（Spatial Alignment）、時間對齊（Temporal Alignment）、資料清理（Data Cleaning）及特徵工程（Feature Engineering），建立以 **空品測站 × 日期（AQ station-day）** 為觀測單位的研究資料集。
+
+研究以氣溫、相對濕度、降雨量、風速與 PM2.5 為五項核心數值特徵，探討季節、地理區域與城鄉分類下的污染差異及氣象關聯，並規劃使用分群與關聯規則探勘辨識污染型態。
+
+| Research Question | 預計分析方法 |
 |---|---|
-| 地區 | 臺中市；環境部一般空品監測站（不代表所有主管機關測站） |
-| 日期 | 2025-01-01–2025-12-31，含首尾，共 365 天 |
-| 觀測單位 | 空品測站 × 日 |
-| 測站 | 28 豐原、29 沙鹿、30 大里、31 忠明、32 西屯 |
-| 氣象特徵 | 日均氣溫、日均相對濕度、日累計雨量、日均風速 |
-| 空品特徵 | PM2.5 日均值 |
-| 季節 | 春 3–5、夏 6–8、秋 9–11、冬 12/1/2（非連續冬季） |
-| 區域 | `region_mapping.csv`：28/29/30 Suburban，31/32 Urban；研究自訂分類 |
+| RQ1：PM2.5 是否呈現月別及季節差異？ | Temporal Analysis、Seasonal Statistics |
+| RQ2：不同地區與城鄉分類的 PM2.5 是否存在差異？ | Spatial Analysis、Group Comparison |
+| RQ3：氣象條件與 PM2.5 具有何種關聯？ | Pearson、Spearman、Scatter Plot |
+| RQ4：能否辨識具有共同特徵的污染型態？ | K-means、DBSCAN |
+| RQ5：哪些氣象與污染條件經常共同出現？ | Frequent Pattern Mining、Association Rule Mining |
 
-採用同一完整曆年與固定測站群組，便利年度比較並減少季節間測站組成差異。任何連續完整十二個月亦涵蓋四季；季節權重差異主要來自有效樣本及缺失分布。保留全部有效樣本，後續再進行分季節分析與權重敏感度分析。
+研究問題為待驗證假設，不代表已取得 EDA 或 Data Mining 結論。
 
-## 2. 最簡架構與模組責任
+## 2. Research Scope
+
+### 2.1 Spatial and temporal coverage
+
+- 研究期間：2025-01-01 至 2025-12-31，共 365 天。
+- 研究範圍：新北市、臺中市、屏東縣、花蓮縣。
+- 固定空品測站群組：17 個一般站，全年有效率至少 95%，12 個月皆有有效觀測。
+- 時間解析度：日；主鍵為 `(aq_station_id, date)`。
+
+| Geographic region | 縣市 | AQ stations | Full rows | Complete rows | 完整率 |
+|---|---|---:|---:|---:|---:|
+| North | 新北市 | 8 | 2,920 | 2,866 | 98.15% |
+| West | 臺中市 | 5 | 1,825 | 1,777 | 97.37% |
+| South | 屏東縣 | 3 | 1,095 | 1,083 | 98.90% |
+| East | 花蓮縣 | 1 | 365 | 364 | 99.73% |
+| **Total** | **四縣市** | **17** | **6,205** | **6,090** | **98.15%** |
+
+地理分類由 `config/preprocessing.json` 的 `county_regions` 定義，為研究自訂分區，非官方空品區或全臺代表性抽樣。
+
+### 2.2 Urbanization and season
+
+| 地區 | Urban | Suburban |
+|---|---|---|
+| North | 汐止、新店、土城、板橋、新莊、菜寮 | 林口、淡水 |
+| West | 忠明、西屯 | 豐原、沙鹿、大里 |
+| South | 屏東 | 潮州、恆春 |
+| East | 花蓮 | — |
+
+城鄉分類採研究者確認的定性分類，由 `config/region_mapping.csv` 管理（10 個 Urban、7 個 Suburban）。`region_mapping_confirmed` 必須為 `true` 才能正式重現。此分類非官方都市化指標。
+
+| Season | Months |
+|---|---|
+| Spring | 3–5 |
+| Summer | 6–8 |
+| Autumn | 9–11 |
+| Winter | 12、1、2 |
+
+Winter 為同一曆年的冬月集合，並非連續跨年的冬季。
+
+## 3. Data Sources
+
+| Source | Dataset / content | Local archive |
+|---|---|---|
+| 環境部 | AQX_P_07 空氣品質監測站基本資料 | `data/raw/stations/aq_stations.json` |
+| 環境部 | AQX_P_322 PM2.5 日均值歷史月資料 | `data/raw/air_quality/pm25_2025-MM.json` |
+| 中央氣象署 | 氣象測站整合名錄 | `data/raw/stations/weather_stations.csv` |
+| 中央氣象署 | CODiS 氣象站日觀測月報 | `data/raw/weather/<station_id>-2025-MM.csv` |
+| 中央氣象署 | CODiS 原始 API 回應 | `data/raw/weather/api_json/<station_id>-2025-MM.json` |
+
+原始資料快照包括 12 份全臺 PM2.5 月資料、899 個氣象測站（15 個 Metadata 欄位，排除自動雨量站），以及 26 個候選氣象站的 312 份月報 CSV 與對應的 312 份原始 JSON。測站 Metadata 整合紀錄保留於 `weather_stations_metadata.json`。只有 16 個不重複氣象站實際用於正式整合。
+
+原始檔保留缺測及特殊編碼；正式重現流程不連線、不覆寫原始資料。歷史月資料優先採用官方存檔，避免將現行 API 回傳月份誤作歷史資料。
+
+## 4. Preprocessing Methodology
 
 ```mermaid
 flowchart TD
-    A[AQX_P_07 metadata] --> D[validate_aq_station_history.py]
-    B[AQX_P_322 archives] --> D
-    D --> E[station_selection.py]
-    C[preprocessing.json] --> E
-    E --> F{Historical audit PASS?}
-    F -->|No| X[Stop and review]
-    F -->|Yes| G[collect_air_quality.py --validate-only]
-    G --> H[extract_aq_stations.py]
-    H --> I[match_stations.py]
-    W[Weather metadata] --> I
-    I --> J[validate_weather.py]
-    R[Archived weather CSV] --> J
-    J --> K{All matches resolved?}
-    K -->|No| X
-    K -->|Yes| L[pipeline.py]
-    L --> M[Integrated Dataset and quality reports]
-    M --> N[Reproduction manifest]
+    A[Archived AQ observations and metadata] --> B[Historical AQ cohort validation]
+    C[Weather station metadata] --> D[Same-county Haversine Top-3 matching]
+    B --> D
+    D --> E[Weather quality validation and fallback]
+    F[Archived weather monthly reports] --> E
+    B --> G[PM2.5 cleaning]
+    E --> H[Weather cleaning]
+    G --> I[Same-date many-to-one join]
+    H --> I
+    I --> J[Feature engineering]
+    J --> K[Dataset validation]
+    K --> L[Full dataset: 6205 x 17]
+    K --> M[Complete cases: 6090 x 17]
+    K --> N[Quality reports and SHA-256 manifest]
 ```
 
-`reproduce_preprocessing.py` 是唯一正式重現入口，負責上述順序與失敗停止；不重新下載資料。`pipeline.py` 是其下的清理與整合子流程。個別程式可用於除錯，不是另一套正式研究流程。
+### 4.1 Historical AQ cohort
 
-| 模組 | 職責 |
+以全年歷史資料及現行 Metadata 交叉驗證測站身分、站型與觀測涵蓋，22 個待稽核測站中 17 個納入、5 個排除。交通站三重（67）、永和（70）、臺灣大道（88）與背景站富貴角（84）不符合一般站條件。萬里（3）缺現行 Metadata 且只有 118 個有效日及 4 個有效月，依證據式歷史排除政策處理。56 筆缺名稱或縣市的歷史身分紀錄另存稽核報表；不將空白身分自動視為無關資料。
+
+### 4.2 Spatial alignment and quality-aware fallback
+
+依研究期間、站型與縣市篩選氣象 Metadata：899 站 → 四縣市 290 站 → 符合期間及站型條件 175 站。以 WGS84 座標及 Haversine Distance（地球半徑 6,371 km）計算 17 × 175 距離矩陣，再對同縣市候選站排序。
+
+| Parameter | Value |
 |---|---|
-| `station_selection.py` | 唯一 AQ 政策來源：ID/站型/縣市正規化、設定驗證、eligibility、INCLUDE/EXCLUDE/REVIEW、固定群組一致性、共用 `selected_ids()` |
-| `validate_aq_station_history.py` | 全臺原始 JSON 掃描、歷史身分解析、日期/數值/覆蓋證據、呼叫共用政策、稽核報表 |
-| `collect_air_quality.py` | 封存資料匯入、蒐集品質稽核；重現時只驗證已存在檔案 |
-| `extract_aq_stations.py` | 從 Metadata 擷取已核准群組、TWD97 → WGS84 |
-| `match_stations.py` | Haversine 距離（R=6371 km）、Top-K 候選 |
-| `collect_weather.py` | 按需蒐集氣象原始資料（非離線重現的一部分） |
-| `validate_weather.py` | 歷史氣象品質及最近合格候選站 |
-| `preprocessing_common.py` | 共用資料讀寫、schema、日期索引及 Context |
-| `clean_weather.py` / `clean_air_quality.py` | 清理並建立完整測站日索引 |
-| `merge_dataset.py` | AQ 測站映射氣象站，同日 many-to-one join |
-| `feature_engineering.py` | 季節、區域及正式欄位 |
-| `validate_dataset.py` | Schema、唯一性、完整性、品質統計 |
-| `pipeline.py` | 依序執行上述五個 cleaning/merge/features/validation 子階段 |
+| `top_k` | 3 |
+| `max_distance_km` | 10 km |
+| `min_weather_completeness` | 0.95（至少 347/365 天） |
+| `min_aq_completeness` | 0.95 |
+| `require_all_months` | true |
+| Allowed weather station types | 署屬有人站、自動氣象站、農業站 |
+| Matching rule | 同縣市，依距離選擇第一個通過品質門檻的候選站 |
 
-歷史驗證將 `StationEvidence` 交給 `station_selection.evaluate_cohort()`；選擇規則不在掃描程式重寫。其他 AQ 模組共用 `selected_ids()`，只核對固定群組及可用 ID，不重複判定歷史 eligibility。`preprocessing.json` 是規則參數來源，`region_mapping.csv` 是唯一區域分類 registry；不需要年度名錄 JSON，也不會自動改寫研究群組。
+共產生 51 組候選配對、40 個不重複候選氣象站，最終 17 組正式配對。品質門檻以四項氣象特徵同日皆有效計算，而非各欄位完整率的平均值。
 
-## 3. 專案結構
+<details>
+<summary>Final station mapping — 17 組正式配對</summary>
+
+| 地區 | AQ station (ID) | Weather station (ID) | Rank | Distance (km) | Completeness |
+|---|---|---|---:|---:|---:|
+| North | 汐止 (2) | 汐止 (`C0AH00`) | 1 | 1.811 | 95.89% |
+| North | 新店 (4) | 新北 (`466881`) | 1 | 2.371 | 100.00% |
+| North | 土城 (5) | 土城 (`C0AD40`) | 1 | 1.237 | 100.00% |
+| North | 板橋 (6) | 板橋 (`C0AJ80`) | 1 | 1.016 | 97.53% |
+| North | 新莊 (7) | 新莊 (`C0ACA0`) | 1 | 2.078 | 100.00% |
+| North | 菜寮 (8) | 蘆洲 (`C0AD30`) | 1 | 2.149 | 100.00% |
+| North | 林口 (9) | 新莊 (`C0ACA0`) | 3 | 8.700 | 100.00% |
+| North | 淡水 (10) | 淡水 (`466900`) | 1 | 0.055 | 99.73% |
+| West | 豐原 (28) | 豐原 (`C0F9M0`) | 1 | 2.233 | 100.00% |
+| West | 沙鹿 (29) | 梧棲 (`C0FA30`) | 1 | 5.710 | 96.71% |
+| West | 大里 (30) | 臺中 (`467490`) | 2 | 5.161 | 100.00% |
+| West | 忠明 (31) | 南屯 (`C0F9U0`) | 1 | 1.693 | 100.00% |
+| West | 西屯 (32) | 西屯 (`C0F9T0`) | 1 | 3.131 | 98.08% |
+| South | 屏東 (59) | 高雄農改場 (`72Q010`) | 2 | 5.597 | 99.18% |
+| South | 潮州 (60) | 潮州 (`C0R220`) | 1 | 2.509 | 100.00% |
+| South | 恆春 (61) | 畜試南區分所 (`B2Q810`) | 1 | 1.947 | 100.00% |
+| East | 花蓮 (63) | 花蓮 (`466990`) | 1 | 1.437 | 100.00% |
+
+</details>
+
+Rank 1 / 2 / 3 分別為 14 / 2 / 1 組；平均距離 2.873 km，最大距離 8.700 km。新莊及林口共用 `C0ACA0`，因此 17 個空品站對應 16 個不重複氣象站。其餘尚未下載的 14 個候選站不需為本次正式配對額外蒐集。
+
+### 4.3 Data cleaning
+
+| Data | Cleaning rule |
+|---|---|
+| PM2.5 | 保留有效數值；相同重複觀測去重，衝突值隔離為 NaN |
+| Weather | 數值轉換、缺測碼處理、日期及觀測鍵驗證 |
+| Rainfall | `T`、`t`、數值 `-9.8` 統一轉為 0.0 mm，雨跡資訊留於中間資料 |
+| Missing values | 不插值、不任意平均填補；保留 NaN |
+
+`is_rainfall_trace()` 由品質驗證及氣象清理共用。微量降雨未達量測解析度，0.0 mm 為數值近似，不代表確切無降雨。其他負值或累積於後的特殊編碼不可一律轉為零。正式 CSV 不保留 `rainfall_trace`；`weather_daily.csv`、`merged_dataset.csv` 與 `weather_cleaning_report.csv` 仍可供雨跡稽核。
+
+### 4.4 Temporal alignment and feature engineering
+
+先建立固定的 17 站 × 365 天網格，將 PM2.5 與指定氣象站同日期資料進行 many-to-one join。依日期建立 `month`、`season`，依研究設定建立 `region`、`geographic_region`，最後依統一的 17 欄 Schema 輸出。
+
+Full Dataset 保留全部網格；Complete-case Dataset 僅保留 `temperature`、`humidity`、`rainfall`、`wind_speed`、`pm25` 皆有效的資料列。資料清理與測站配對只在 preprocessing 執行，不於後續 EDA 重複實作。
+
+## 5. Repository Structure
 
 ```text
 NCHU-CS-DM/
-├── README.md
-├── .gitignore
-├── requirements.txt
-├── requirements-lock.txt
 ├── config/
 │   ├── preprocessing.json
 │   └── region_mapping.csv
 ├── data/
 │   ├── raw/
-│   │   ├── stations/       # 2 份 metadata 快照
-│   │   ├── air_quality/    # 12 份全臺 PM2.5 JSON
-│   │   └── weather/        # 84 CSV + api_json/ 84 JSON
-│   ├── interim/            # 可重建中間產物及 audit reports
-│   └── processed/          # 2 datasets + summary + manifest
-├── src/
-│   ├── preprocessing/      # 14 支現有模組
-│   ├── eda/                # 預留
-│   ├── mining/             # 預留
-│   └── evaluation/         # 預留
-├── scripts/
-│   └── reproduce_preprocessing.py
-├── tests/                  # 6 支現有測試/環境檢查檔
+│   │   ├── stations/
+│   │   ├── air_quality/
+│   │   └── weather/
+│   │       └── api_json/
+│   ├── interim/                      # 中間資料與稽核報表
+│   └── processed/                    # 正式資料集與 Manifest
 ├── docs/
 │   └── DM_FinalProject_Proposal.pdf
-└── outputs/
-    ├── figures/
-    └── tables/
+├── outputs/
+│   ├── figures/
+│   └── tables/
+├── scripts/
+│   └── reproduce_preprocessing.py    # 唯一正式離線重現入口
+├── src/
+│   ├── preprocessing/
+│   │   ├── station_selection.py
+│   │   ├── preprocessing_common.py
+│   │   ├── validate_aq_station_history.py
+│   │   ├── collect_air_quality.py
+│   │   ├── extract_aq_stations.py
+│   │   ├── match_stations.py
+│   │   ├── collect_weather.py
+│   │   ├── validate_weather.py
+│   │   ├── clean_weather.py
+│   │   ├── clean_air_quality.py
+│   │   ├── merge_dataset.py
+│   │   ├── feature_engineering.py
+│   │   ├── validate_dataset.py
+│   │   └── pipeline.py
+│   ├── eda/                         # 待開發
+│   ├── mining/                      # 待開發
+│   └── evaluation/                  # 待開發
+├── tests/                           # 6 個測試模組
+├── requirements.txt
+├── requirements-lock.txt
+├── verify.ps1                       # 本機重現性檢查
+└── README.md
 ```
 
-原始資料完整保留研究期間所需的 2025 資料（包含兩個未通過氣象品質的候選站）。交付包不含 100 份 2026 舊氣象檔、Python cache 和三份過期說明文件；原始上傳 ZIP 不受影響。Proposal 是原始提案，若內容與本 README 不一致，以現行 config、程式與資料為準。原始上傳未包含 LICENSE，不擅自補授權。
+| Component | Responsibility |
+|---|---|
+| `station_selection.py`、`preprocessing_common.py` | 共用研究政策、Schema、數值規則及驗證工具 |
+| `validate_aq_station_history.py`、`collect_air_quality.py` | 歷史群組驗證、原始資料匯入與離線驗證 |
+| `extract_aq_stations.py`、`match_stations.py` | 空品站擷取、座標轉換與距離排名 |
+| `collect_weather.py`、`validate_weather.py` | 氣象資料蒐集、品質判斷與備援選擇 |
+| `clean_weather.py`、`clean_air_quality.py` | 日資料清理 |
+| `merge_dataset.py`、`feature_engineering.py` | 同日整合及時空特徵 |
+| `validate_dataset.py`、`pipeline.py` | 正式資料集驗證及內部前處理入口 |
 
-## 4. 執行方式（Windows PowerShell）
+## 6. Getting Started
 
-在新解壓的專案根目錄執行。建議沿用已運作的 Python 3.12.10 環境；若建立新環境：
+### 6.1 Environment setup (Windows PowerShell)
+
+已驗證環境：Windows 11、Python 3.12.10、Pandas 2.3.3、NumPy 2.0.2、Scikit-learn 1.6.1。
+
+在專案根目錄執行（已有環境可略過建立步驟）：
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-lock.txt
-python -m pip check
 ```
 
-`requirements-lock.txt` 是原專案 Windows 封存環境，保留版本不變；`requirements.txt` 是直接依賴列表。跨平台若無法安裝 lock，應另外記錄實際環境而非任意覆蓋原 lock。此交付實際在 Linux Python 3.13.5、pandas 2.2.3 下驗證，未重裝原 Windows lock。主要前處理使用 pandas、numpy、pyproj、requests，完整環境檢查另外執行 `python tests/test_check_env.py`。
+### 6.2 Reproduce the final dataset
+
+原始資料與設定已備妥時，只需執行：
+
+```powershell
+python scripts/reproduce_preprocessing.py
+```
+
+此入口依序驗證歷史群組及 PM2.5 存檔、重新產生候選配對與正式配對、執行清理整合及驗證，成功後才發布 Manifest。無需 API Key 或網路連線。
+
+預期結果：
+
+```text
+Final mapping created: 17 stations
+[WEATHER] 5840 station-days; 5793 complete; 16 stations
+[PM2.5] 6205 station-days; 6136 valid; 0 conflicting days quarantined as NaN
+[MERGE] 6205 AQ station-days; many-to-one same-date join
+[FEATURES] 6205 full rows; 6090 complete-case rows
+[VALIDATION] PASS: 6205 unique station-days, 6090 complete (98.15%)
+[DONE] Integrated Dataset v2.0: data/processed/
+[PASS] Offline reproduction; manifest: data/processed/reproduction_manifest.json
+```
+
+### 6.3 Restore missing archives only when necessary
+
+以下為首次建置或資料缺漏時的輔助命令，不是每次重建必須執行的步驟。
+
+```powershell
+# 匯入官方歷史 PM2.5 月檔（替換成實際存檔目錄）
+python src/preprocessing/collect_air_quality.py --import-archive "<archive-directory>"
+python src/preprocessing/collect_air_quality.py --validate-only
+
+# 驗證歷史群組並建立候選清單
+python src/preprocessing/validate_aq_station_history.py
+python src/preprocessing/extract_aq_stations.py
+python src/preprocessing/match_stations.py
+python src/preprocessing/collect_weather.py --plan
+
+# 僅在需要蒐集缺少的氣象資料時執行（會連線）
+python src/preprocessing/collect_weather.py
+python src/preprocessing/validate_weather.py
+```
+
+如需線上 PM2.5 蒐集，依 collector 要求設定 `MOENV_API_KEY`，不得提交金鑰。歷史資料須驗證回傳月份，不應以最新資料代替。不要手動修改正式配對或 processed CSV 以繞過驗證。
+
+## 7. Dataset and Data Dictionary
+
+### 7.1 Released dataset artifacts
+
+| File (under `data/processed/`) | Purpose |
+|---|---|
+| `integrated_dataset.csv` | 完整站日網格，6,205 × 17，保留缺失值 |
+| `integrated_dataset_complete.csv` | 五項核心特徵皆有效，6,090 × 17 |
+| `dataset_summary.json` | 版本、日期、測站數及資料品質統計 |
+| `reproduction_manifest.json` | 成功驗收標記、輸入與輸出 SHA-256、執行環境 |
+
+### 7.2 Data dictionary — 17 columns
+
+| # | Column | Logical type | Description / unit |
+|---:|---|---|---|
+| 1 | `date` | Date | 觀測日期，YYYY-MM-DD |
+| 2 | `month` | Integer | 月份 1–12 |
+| 3 | `season` | Category | Spring / Summer / Autumn / Winter |
+| 4 | `aq_station_id` | String | 空品測站 ID |
+| 5 | `aq_station_name` | String | 空品測站名稱 |
+| 6 | `aq_station_type` | Category | 一般站 |
+| 7 | `region` | Category | Urban / Suburban |
+| 8 | `geographic_region` | Category | North / West / South / East |
+| 9 | `latitude` | Float | 空品站緯度（WGS84，度） |
+| 10 | `longitude` | Float | 空品站經度（WGS84，度） |
+| 11 | `weather_station_id` | String | 正式氣象測站 ID |
+| 12 | `distance_km` | Float | 兩測站 Haversine 距離（km） |
+| 13 | `temperature` | Float | 日平均氣溫（°C） |
+| 14 | `humidity` | Float | 日平均相對濕度（%） |
+| 15 | `rainfall` | Float | 日累計降雨量（mm） |
+| 16 | `wind_speed` | Float | 日平均風速（m/s） |
+| 17 | `pm25` | Float | PM2.5 日均值（μg/m³） |
+
+CSV 無原生型別，讀取時應明確指定 ID 欄位為字串及日期欄位為日期型別。`rainfall_trace` 不屬正式 Schema，不必在 EDA 中額外刪除。
+
+### 7.3 Usage example
+
+```python
+from pathlib import Path
+import pandas as pd
+
+root = Path("data/processed")
+options = dict(
+    dtype={"aq_station_id": "string", "weather_station_id": "string"},
+    parse_dates=["date"],
+    encoding="utf-8-sig",
+)
+full = pd.read_csv(root / "integrated_dataset.csv", **options)
+complete = pd.read_csv(root / "integrated_dataset_complete.csv", **options)
+features = ["temperature", "humidity", "rainfall", "wind_speed", "pm25"]
+
+assert full.shape == (6205, 17)
+assert complete.shape == (6090, 17)
+assert not full.duplicated(["aq_station_id", "date"]).any()
+assert not complete[features].isna().any().any()
+assert "rainfall_trace" not in full.columns
+
+# 單變量 EDA：保留各特徵的所有有效值
+print(full[features].describe())
+
+# 多變量分析：使用相同完整樣本集合
+print(complete[features].corr(method="spearman"))
+
+# 分區描述統計（測站日加權，非全臺人口加權）
+print(full.groupby("geographic_region")["pm25"].agg(["count", "mean", "median"]))
+```
+
+## 8. Dataset Quality
+
+### 8.1 Final acceptance statistics
+
+| Metric | Dataset v2.0 |
+|---|---:|
+| Expected AQ station-days | 6,205 |
+| Valid PM2.5 station-days | 6,136 (98.89%) |
+| Invalid / missing PM2.5 | 52 / 17 |
+| Complete weather station-days (16 unique weather stations) | 5,793 / 5,840 |
+| Complete weather features (after AQ join) | 6,158 / 6,205 (99.24%) |
+| Complete-case rows | 6,090 (98.15%) |
+| Incomplete rows | 115 (1.85%) |
+| Conflicting PM2.5 days | 0 |
+| Duplicate primary keys | 0 |
+| Final columns | 17 |
+
+氣象站日與空品站日為不同統計單位：共用氣象站在整合後會依空品站數出現多次。
+
+### 8.2 Missing value analysis
+
+| Feature | Valid rows | Missing rows | Valid rate |
+|---|---:|---:|---:|
+| Temperature | 6,177 | 28 | 99.55% |
+| Humidity | 6,186 | 19 | 99.69% |
+| Rainfall | 6,188 | 17 | 99.73% |
+| Wind Speed | 6,175 | 30 | 99.52% |
+| PM2.5 | 6,136 | 69 | 98.89% |
+
+僅 PM2.5 缺失 68 筆、僅氣象特徵缺失 46 筆、兩者皆缺失 1 筆，共 115 筆。各特徵缺失筆數不可直接相加作為刪除筆數。
+
+### 8.3 Version history
+
+| Metric | v1.1 | v2.0 初版 | v2.0 最終版 |
+|---|---:|---:|---:|
+| AQ stations | 5 | 17 | 17 |
+| Weather stations | 5 | 16 | 16 |
+| Full rows | 1,825 | 6,205 | 6,205 |
+| Complete rows | 1,777 | 6,071 | 6,090 |
+| Completeness | 97.37% | 97.84% | 98.15% |
+| Columns | 17 | 18 | 17 |
+
+v2.0 擴充至四縣市並加入 `geographic_region`；雨跡修正後，淡水、新店、大里、花蓮改配較近且通過品質門檻的有人站，完整樣本增加 19 筆。最後僅移除正式輸出的雨跡旗標，核心數值及樣本數不變。臺中最終版大里的氣象配對已不同於 v1.1，不應宣稱兩版氣象數值完全一致。
+
+## 9. Reproducibility and Testing
+
+### 9.1 Acceptance checks
+
+2026-12-02 本機 Windows 驗收：
+
+| Test | Result |
+|---|---|
+| Unit tests | 60/60 PASS（61.099 s） |
+| Historical AQ cohort | PASS |
+| Weather mapping | 17/17 resolved |
+| Full dataset integrity | PASS |
+| Final schema | 17 columns |
+| Offline reproduction | PASS |
+| Manifest SHA-256 comparison | True |
 
 ```powershell
 python -m unittest discover -s tests -v
-if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
 python scripts/reproduce_preprocessing.py
-if ($LASTEXITCODE -ne 0) { throw "Reproduction failed" }
+.\verify.ps1
 Get-Content data/processed/dataset_summary.json
 ```
 
-已有全部原始輸入，不需要 API key、下載或另外手動執行其他模組。成功時會產生 `reproduction_manifest.json`；失敗時不會留下舊成功 manifest。先前 Dataset 可能仍存在，不應把它視為失敗重跑的成果。不要同時執行兩個重現程序。`test_check_env.py` 是獨立環境檢查，不會在 unittest discovery 時執行套件檢查或退出程序。
-
-如需檢查歷史站點：
+`verify.ps1` 應比較相同版本、相同輸入與環境的兩次重建，不以程式變更前的 Manifest 比對新版。若沒有本機驗證腳本，可用以下方式重現其核心檢查：
 
 ```powershell
-Import-Csv data/interim/aq_station_selection_report.csv | Format-Table -Wrap
-Get-Content data/interim/aq_station_history_summary.json -Encoding UTF8
+python scripts/reproduce_preprocessing.py
+if ($LASTEXITCODE -ne 0) { throw 'Reproduction failed' }
+$before = (Get-FileHash data/processed/reproduction_manifest.json -Algorithm SHA256).Hash
+python scripts/reproduce_preprocessing.py
+if ($LASTEXITCODE -ne 0) { throw 'Reproduction failed' }
+$after = (Get-FileHash data/processed/reproduction_manifest.json -Algorithm SHA256).Hash
+if ($before -ne $after) { throw 'Manifest mismatch' }
+Write-Output $true
 ```
 
-僅除錯時可以單獨執行 `python src/preprocessing/validate_aq_station_history.py`；退出 0 PASS、2 REVIEW、1 ERROR。`python src/preprocessing/pipeline.py` 只重建資料清理與整合，**不能取代正式歷史驗證流程**。
+Manifest 保存設定、原始資料、前處理與測試程式、依賴清單、實際 Python/套件環境及輸出雜湊。成功標記只在全部階段通過後產生；若失敗，不應使用殘留的舊 CSV 作為新發布。雜湊一致代表可重現性，不代表官方原始觀測必然正確。
 
-## 5. 資料來源與封存原則
+### 9.2 Audit outputs and troubleshooting
 
-- 環境部 AQX_P_07：[空氣品質監測站基本資料](https://data.moenv.gov.tw/dataset/detail/AQX_P_07)。使用封存的 `aq_stations.json`，不以線上新版本覆蓋快照。
-- 環境部 AQX_P_322：[PM2.5 歷史資料](https://data.moenv.gov.tw/dataset/detail/AQX_P_322)。十二份月 JSON 保留所有全臺站、語言重複列、原始異常值。歷史月份以官方封存資料匯入為準，勿假設 API 查詢月份一定正確。
-- 中央氣象署 [CODiS](https://codis.cwa.gov.tw/StationData)：`taichung_weather_stations.csv` 與逐日月報；CSV 保留兩層 header，`api_json/` 保留原始 API 回應。完整重現只使用封存檔案。
-- 若需要重新蒐集，先在另一份工作副本確認日期及授權。可用 `python src/preprocessing/collect_air_quality.py --import-archive <folder>` 匯入官方 JSON，`--validate-only` 稽核；氣象候選完成後才可用 `python src/preprocessing/collect_weather.py --plan` 或正式下載。CODiS 內部 endpoint 可能變動；本次未進行網路下載測試。
-
-下載時間及來源的精確外部版本未在原始封存中完整提供；不要把檔案時間當作官方發布時間。保留來源網址及原檔 SHA-256，對外發布前確認資料授權與再散布規範。
-
-## 6. 歷史測站探索與選擇
-
-1. 獨立掃描所有研究月份及所有 Station ID，不能先用 `aq_station_ids` 過濾。
-2. 驗證日期、PM2.5 item ID 33、單位與 schema；同站同日去重並統計有效/無效/缺失/衝突。
-3. 透過同站其他歷史紀錄解析缺失身分；縣市中英文以明確 alias 對照，不把空白或未知欄位猜成臺中/非臺中。最新 Metadata 僅輔助比對。
-4. 依聯集（歷史臺中站、最新臺中站、已配置站、身分待解析站）建立證據。共用政策核對一般站、每月有效觀測、全年完整率 ≥ 95%、身分一致及無未處理衝突。
-5. 合格站集合必須與設定群組一致。其他符合條件的站或未知身分觸發 REVIEW，不能自動納入/排除。已知非研究站型可 EXCLUDE。
-
-### 真實 2025 歷史驗證結果（PASS）
-
-| ID | 測站 | 有效月份 | 有效 PM2.5 天數 | 完整率 | 決策 |
-|---|---|---:|---:|---:|---|
-| 28 | 豐原 | 12 | 359 | 98.36% | INCLUDE |
-| 29 | 沙鹿 | 12 | 359 | 98.36% | INCLUDE |
-| 30 | 大里 | 12 | 359 | 98.36% | INCLUDE |
-| 31 | 忠明 | 12 | 359 | 98.36% | INCLUDE |
-| 32 | 西屯 | 12 | 360 | 98.63% | INCLUDE |
-| 88 | 臺灣大道 | 0 | 0 | 0% | EXCLUDE |
-
-最新快照 6 站；歷史臺中 ID 5 站；交集 5 站；歷史獨有站 0；最新獨有站 88。ID 140 林森於 2025-12 的 139 列中 83 列為「臺南市／林森」，56 列為 `Tainan City`／空白站名；兩種縣市一致，56 列全部保留並寫入異常稽核，無未解析身分。不需要 `aq_station_reference_2025.json`（原上傳已無此檔，回歸測試亦證明不存在或損毀不影響結果）。
-
-這只能證明封存資料中的歷史觀測可用性，不代表全年連續營運、正式設立/停用日期、歷史站型及搬遷歷史已確認。全臺其他縣市紀錄存在是範圍 sanity check，而非完整官方名錄的證明。
-
-## 7. 空間對齊、清理與整合
-
-氣象站設站日期須不晚於研究開始日。35 個符合站型與時間的候選站；Haversine 5×35 距離矩陣，Top-K=3，距離 ≤10 km，四項氣象特徵 joint completeness ≥95%。較近候選若缺月報則 pending，不直接跳過。
-
-| AQ 站 | 選用氣象站 | Rank | 距離 km | 氣象完整率 |
-|---|---|---:|---:|---:|
-| 豐原 | C0F9M0 豐原 | 1 | 2.233 | 100% |
-| 沙鹿 | C0FA30 梧棲 | 1 | 5.710 | 96.71% |
-| 大里 | C0F9S0 烏日 | 3 | 5.577 | 100% |
-| 忠明 | C0F9U0 南屯 | 1 | 1.693 | 100% |
-| 西屯 | C0F9T0 西屯 | 1 | 3.131 | 98.08% |
-
-大里 Rank 1 C0F9N0 93.42%，Rank 2 467490 85.48%，故選 Rank 3。七站全年 84 CSV/84 JSON 均保留，以重現淘汰與選擇證據。
-
-PM2.5 只接受有限非負數值；相同值去重，無效及衝突列保留缺失，不插補。氣象清理辨識 sentinel、非數字、物理範圍（氣溫 -50–60°C、RH 0–100%、雨量/風速非負），微量雨 `T` 以 0 mm 表示且保留 `rainfall_trace`。這是研究 QC 規則，不是官方資料標準。以完整日期 grid 左連接，主鍵 `aq_station_id,date`，不因缺失而移除完整索引，另發布 complete-case subset。氣象候選品質驗證與清理有各自既有解析器，本輪未改動其規則；後續若換用不同格式原始氣象資料，應核對 sentinel 及解析一致性。
-
-## 8. Dataset dictionary
-
-| 欄位 | 意義 / 單位 |
+| Situation | Inspect |
 |---|---|
-| date | YYYY-MM-DD，觀測日期 |
-| month | 月份 1–12 |
-| season | Spring/Summer/Autumn/Winter |
-| aq_station_id | 空品站 ID |
-| aq_station_name | 空品站名稱 |
-| aq_station_type | 最新 Metadata 站型 |
-| region | Urban/Suburban |
-| latitude | 空品站 WGS84 緯度 |
-| longitude | 空品站 WGS84 經度 |
-| weather_station_id | 氣象站 ID |
-| distance_km | Haversine 距離（km） |
-| temperature | 日均氣溫 °C |
-| humidity | 日均相對濕度 % |
-| rainfall | 日累計雨量 mm |
-| wind_speed | 日均風速 m/s |
-| pm25 | PM2.5 日均值 μg/m³ |
-| rainfall_trace | 微量雨旗標（可缺失） |
+| 歷史群組 REVIEW | `aq_station_history_summary.json`、`aq_station_selection_report.csv`、`aq_station_identity_anomalies.csv` |
+| PM2.5 月檔異常 | `air_quality_collection_report.csv`、`aq_station_monthly_coverage.csv` |
+| 氣象配對未解析 | `station_candidates_validated.csv`、`weather_quality_report.csv` |
+| 缺失或衝突資料 | `dataset_missing_rows.csv`、`pm25_conflicts.csv`、`dataset_quality_report.csv` |
+| 雨跡編碼 | `weather_daily.csv`、`weather_cleaning_report.csv` 與 raw JSON/CSV |
+| SHA-256 不一致 | Manifest 的 `inputs_sha256`、`outputs_sha256`、`packages`、`python`、`platform` |
 
-## 9. 正式資料品質（真實重建結果）
+上述稽核檔案均位於 `data/interim/`，Manifest 位於 `data/processed/`。`Final mapping pending historical data validation` 在候選產生階段為正常訊息；必須在品質驗證階段解析 17 站才可繼續。
 
-| 指標 | 結果 |
-|---|---:|
-| 理論樣本 | 1,825 |
-| 有效氣象 | 1,806 |
-| 有效 PM2.5 | 1,796 |
-| PM2.5 無效／缺失 | 24／5 |
-| 完整樣本 | 1,777 |
-| 不完整樣本 | 48 |
-| 完整率 | 97.37% |
-| 欄位 | 17 |
-| 重複主鍵／PM2.5 衝突日 | 0／0 |
+### 9.3 Release procedure
 
-| 季節 | 理論 | Complete-case | 完整率 |
-|---|---:|---:|---:|
-| Spring | 460 | 443 | 96.30% |
-| Summer | 460 | 437 | 95.00% |
-| Autumn | 455 | 454 | 99.78% |
-| Winter | 450 | 443 | 98.44% |
+正式技術驗收已通過。發布前確認剩餘原始月報稽核、資料使用條件及 Git staged diff，排除 `.env`、金鑰、虛擬環境與暫存檔。確認無誤後建立 commit，並建議標記 `dataset-v2.0`：
 
-Urban 712/730；Suburban 1,065/1,095。整合資料與使用者上傳原版 CSV 經 pandas `assert_frame_equal(check_exact=True)` 完全一致；三份原版正式檔案將 CRLF 統一為 LF 後位元組亦完全相同。跨平台原始 SHA-256 因換行不同可能不同，不能將此誤認為數值變動。
+```powershell
+git status --short
+git diff --cached --stat
+# 先將確認可發布的檔案加入 staging，再提交
+git commit -m "feat(preprocessing): finalize reproducible multi-region dataset v2.0"
+git tag -a dataset-v2.0 -m "6205 rows, 6090 complete cases, 17 columns; 60 passing tests"
+```
 
-## 10. 稽核與研究重現
+此處為發布操作指引，不代表標籤已建立或推送。
 
-`data/interim/` 的中間產物皆可由正式入口重建；保留測站選擇、距離、氣象品質、蒐集品質及清理證據。
+## 10. Analysis Roadmap
 
-- `aq_station_history_report.csv`：年覆蓋率、首次/最後觀測、有效值。
-- `aq_station_monthly_coverage.csv`：逐月覆蓋率。
-- `aq_station_selection_report.csv`：研究決策與原因。
-- `aq_station_identity_anomalies.csv`：身分異常與解析依據。
-- `aq_station_history_summary.json`：歷史群組、異常統計、輸入及報表 hashes。
-- `station_mapping.csv` 及 `weather_quality_report.csv`：最終配對及品質依據。
-- `dataset_quality_report.csv` 及 `dataset_missing_rows.csv`：完整資料品質及缺失列。
-- `data/processed/reproduction_manifest.json`：成功重現標記、實際 Python/平台/套件版本、輸入和輸出 SHA-256、資料摘要。
+| Stage | Status | Expected outputs |
+|---|---|---|
+| Data Preprocessing | 技術驗收完成 | Dataset v2.0、品質報表、Manifest |
+| Exploratory Data Analysis | Next | 描述統計、缺失分析、分布、時空及城鄉比較、相關矩陣 |
+| Data Mining | Planned | K-means、DBSCAN、頻繁樣式、關聯規則 |
+| Evaluation | Planned | Silhouette、分群穩定性、Support / Confidence / Lift、研究解釋 |
+| Final Report & Presentation | Planned | 分析圖表、研究發現、限制與結論 |
 
-正式研究輸入為 `integrated_dataset_complete.csv`（多變量分析），`integrated_dataset.csv` 用於缺失稽核及單變量有效值分析。重現需保存 raw、config、source、requirements、tests；release 額外記錄 Git commit ID、資料來源及取得時間。Manifest 是實際執行的紀錄，不是安裝 lock，也不證明政府資料本身無誤。若修改原始資料或規則，重新執行正式入口並檢查 Dataset 是否需升版。
+EDA 使用 `src/eda/`，探勘與評估分別使用 `src/mining/`、`src/evaluation/`。圖表及結果表輸出至 `outputs/figures/`、`outputs/tables/`。單變量描述統計使用 Full Dataset 的有效觀測；多變量分析使用 Complete-case Dataset。分群前依演算法需要進行尺度標準化，關聯規則所需離散化另於分析階段執行，不修改正式資料集。若進行預測，資料切分須考量時間與測站依賴性。
 
-## 11. 測試與限制
+## 11. Research Limitations
 
-此次使用原始 project.zip 實作政策集中化與縣市 alias 修正，未新增 Python 功能模組，測試仍集中在既有測試檔案。54 項 unittest 全部通過，包含原本 48 項測試、實際錯誤情境回歸、共用政策呼叫及邊界測試。正式全年真實資料亦通過離線重現。
+- 四區樣本數不均衡，花蓮僅一個空品站；區域統計不等同全臺代表性結果，應補充等區權重敏感度分析。
+- 新莊與林口共用氣象站；同站及相鄰日期觀測可能相關，不應將每筆 station-day 視為獨立樣本。
+- 城鄉分類為研究自訂定性分類；歷史搬遷、實際啟停日期及所有觀測旗標語義尚未完整核實。
+- 完整樣本篩選可能造成選擇偏差；分析時保留 Full Dataset 進行缺失分布檢查。
+- 微量降雨以 0.0 mm 近似，無法保留精確雨量；中間稽核旗標仍可追溯。
+- 已抽查臺中 7 站的 84 組 CSV/JSON 月報，確認數值雨跡解析問題並修正；其餘 19 站的 228 組原始月報尚未取得獨立逐日比對結果。品質驗證與重現性驗證不應替代原始資料稽核。
+- 相關性與探勘結果僅代表觀測關聯，不直接推論污染成因。
 
-已修正環境檢查的 import side effect（不會干擾 unittest discover）；requirements 去除一筆重複 requests 宣告，lock 版本未動。未在 Windows Python 3.12.10 或完整 Windows lock 上重跑，未驗證外部 API 即時可用性。未查證個別站的歷史搬遷/停用日期。
+## 12. Data Attribution
 
-研究限制：固定群組與完整案例策略可能造成 selection bias；五站並非臺中所有主管機關站；都市/郊區測站數不等，且同日/同站觀測有依賴性；氣象代理站距離不是微氣候相同性保證；相關性不等於因果。後續 EDA、分季節與同日分組分析、K-means、Association Rules、Anomaly Detection 及敏感度分析尚待實作。
+- [環境部資料開放平台](https://data.moenv.gov.tw/)：AQX_P_07、AQX_P_322。
+- [中央氣象署 CODiS 氣候觀測資料查詢服務](https://codis.cwa.gov.tw/StationData)：氣象觀測日資料。
+- [中央氣象署測站站況資訊](https://hdps.cwa.gov.tw/static/state.html)：氣象測站 Metadata。
+- [CODiS 觀測資料說明](https://codis.cwa.gov.tw/pdf_data/Readme.pdf)：特殊觀測符號。
+- [地面測站資料格式異動說明（大氣研究資料庫）](https://asrad.pccu.edu.tw/dbar/2023%E5%B9%B412%E6%9C%88%E8%B5%B7%EF%BC%8C%E6%B0%A3%E8%B1%A1%E7%BD%B2%E5%9C%B0%E9%9D%A2%E6%B8%AC%E7%AB%99%E8%B3%87%E6%96%99%E6%A0%BC%E5%BC%8F%E7%95%B0%E5%8B%95%E3%80%82/)：數值雨跡編碼。
+
+本專題為學術研究用途，原始資料之授權與再散布條件依各來源規定，不自行宣告第三方資料的授權。CODiS 網頁內部資料端點可能變動，故以保存的原始回應與月報支援離線重現。

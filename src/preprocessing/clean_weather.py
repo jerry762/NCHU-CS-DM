@@ -2,7 +2,7 @@
 import re
 from datetime import date
 import pandas as pd
-from preprocessing_common import (WEATHER_MAP, WEATHER, valid_numeric, require,
+from preprocessing_common import (WEATHER_MAP, WEATHER, valid_numeric, is_rainfall_trace, require,
                                    check_grid, write_csv, run_cli)
 
 
@@ -19,7 +19,7 @@ def parse_month(path, month):
         row = {'date': dt}
         for original, feature in WEATHER_MAP.items():
             value = raw[original].strip()
-            trace = feature == 'rainfall' and value.upper() == 'T'
+            trace = feature == 'rainfall' and is_rainfall_trace(value)
             n = 0.0 if trace else valid_numeric(value, feature, weather=True)
             row[feature] = n
             if feature == 'rainfall':

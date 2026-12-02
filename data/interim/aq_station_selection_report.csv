@@ -1,7 +1,23 @@
 ﻿aq_station_id,aq_station_name,configured,eligible,decision,reasons,relocation_status
+10,淡水,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+2,汐止,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
 28,豐原,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
 29,沙鹿,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+3,Wanli / 萬里,False,False,EXCLUDE,"missing_latest_metadata;station_type_not_allowed_in_latest_metadata;historical_name_requires_review;not_all_months_have_valid_observations;below_completeness_threshold;documented_historical_exclusion: 萬里: absent from latest metadata; only Jan-Apr 2025 observations, below full-year coverage policy",NOT_VERIFIED
 30,大里,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
 31,忠明,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
 32,西屯,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
-88,臺灣大道,False,False,EXCLUDE,no_taichung_observation_in_period;station_type_not_allowed_in_latest_metadata;not_all_months_have_valid_observations;below_completeness_threshold,NOT_VERIFIED
+4,新店,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+5,土城,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+59,屏東,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+6,板橋,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+60,潮州,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+61,恆春,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+63,花蓮,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+67,三重,False,False,EXCLUDE,station_type_not_allowed_in_latest_metadata,NOT_VERIFIED
+7,新莊,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+70,永和,False,False,EXCLUDE,station_type_not_allowed_in_latest_metadata,NOT_VERIFIED
+8,菜寮,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED
+84,富貴角,False,False,EXCLUDE,station_type_not_allowed_in_latest_metadata,NOT_VERIFIED
+88,臺灣大道,False,False,EXCLUDE,no_target_county_observation_in_period;station_type_not_allowed_in_latest_metadata;not_all_months_have_valid_observations;below_completeness_threshold,NOT_VERIFIED
+9,林口,True,True,INCLUDE,all_cohort_checks_pass,NOT_VERIFIED

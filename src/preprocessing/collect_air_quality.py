@@ -1,4 +1,4 @@
-"""Download monthly AQX_P_322 archives and audit Taichung station-day coverage."""
+"""Download monthly AQX_P_322 archives and audit selected station-day coverage."""
 import argparse
 import calendar
 import csv

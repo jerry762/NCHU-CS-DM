@@ -1,5 +1,10 @@
 {
-  "county": "臺中市",
+  "county_regions": {
+    "新北市": "North",
+    "臺中市": "West",
+    "屏東縣": "South",
+    "花蓮縣": "East"
+  },
   "start_date": "2025-01-01",
   "end_date": "2025-12-31",
   "top_k": 3,
@@ -30,17 +35,38 @@
     "11": "Autumn",
     "12": "Winter"
   },
-  "dataset_version": "1.1",
+  "dataset_version": "2.0",
   "aq_station_ids": [
+    "2",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
     "28",
     "29",
     "30",
     "31",
-    "32"
+    "32",
+    "59",
+    "60",
+    "61",
+    "63"
   ],
   "aq_station_types": [
     "一般站"
   ],
   "min_aq_completeness": 0.95,
-  "require_all_months": true
+  "require_all_months": true,
+  "historical_exclusions": {
+    "3": {
+      "county": "新北市",
+      "valid_days": 118,
+      "valid_months": 4,
+      "reason": "萬里: absent from latest metadata; only Jan-Apr 2025 observations, below full-year coverage policy"
+    }
+  },
+  "region_mapping_confirmed": true
 }

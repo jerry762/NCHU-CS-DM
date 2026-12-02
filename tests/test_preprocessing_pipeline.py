@@ -35,12 +35,12 @@ def obs(sid, day, concentration):
 def fixture(root):
     for p in ['config','data/raw/weather','data/raw/air_quality','data/interim']:
         (root/p).mkdir(parents=True,exist_ok=True)
-    cfg = {'county':'臺中市','start_date':'2025-11-01','end_date':'2026-10-31',
+    cfg = {'county_regions':{'臺中市':'West'},'region_mapping_confirmed':True,'start_date':'2025-11-01','end_date':'2026-10-31',
            'max_distance_km':10,'min_weather_completeness':.95,
            'weather_features':['Temperature','RH','Precp','WS'],
            'season_mapping':{str(i):('Winter' if i in (12,1,2) else 'Spring' if i in (3,4,5) else 'Summer' if i in (6,7,8) else 'Autumn') for i in range(1,13)}}
     (root/'config/preprocessing.json').write_text(json.dumps(cfg,ensure_ascii=False),encoding='utf-8')
-    pd.DataFrame({'aq_station_id':IDS,'aq_station_name':NAMES,'region':['Suburban']*3+['Urban']*3}).to_csv(root/'config/region_mapping.csv',index=False,encoding='utf-8-sig')
+    pd.DataFrame({'aq_station_id':IDS,'aq_station_name':NAMES,'county':['臺中市']*6,'region':['Suburban']*3+['Urban']*3}).to_csv(root/'config/region_mapping.csv',index=False,encoding='utf-8-sig')
     pd.DataFrame({'aq_station_id':IDS,'aq_station_name':NAMES,'aq_station_type':['一般站']*5+['交通站'],
                   'weather_station_id':WIDS,'aq_latitude':[24.1]*6,'aq_longitude':[120.6]*6,'distance_km':[2.0]*6,'quality_status':['pass']*6}).to_csv(root/'data/interim/station_mapping.csv',index=False,encoding='utf-8-sig')
     for month in MONTHS:
@@ -78,7 +78,15 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(df.loc[df.aq_station_id=='88','region'].unique().tolist(),['Urban'])
         w=read_csv(self.root/'data/interim/weather_daily.csv')
         self.assertEqual(len(w),1825); self.assertEqual(w[['temperature','humidity','rainfall','wind_speed']].notna().all(axis=1).sum(),1815)
-        self.assertTrue(df.loc[df.date=='2025-11-11','rainfall_trace'].all())
+        self.assertNotIn('rainfall_trace',df.columns)
+        complete=read_csv(self.root/'data/processed/integrated_dataset_complete.csv')
+        self.assertNotIn('rainfall_trace',complete.columns)
+        self.assertTrue(w.loc[w.date=='2025-11-11','rainfall_trace'].all())
+        self.assertTrue(df.loc[df.date=='2025-11-11','rainfall'].eq(0).all())
+        merged=read_csv(self.root/'data/interim/merged_dataset.csv')
+        self.assertTrue(merged.loc[merged.date=='2025-11-11','rainfall_trace'].all())
+        report=read_csv(self.root/'data/interim/weather_cleaning_report.csv')
+        self.assertEqual(report.trace_days.sum(),60)
         pipeline.run(self.root); self.assertEqual(before,path.read_bytes())
 
     def test_calendar_2025_active_cohort(self):
@@ -156,6 +164,16 @@ class TestPipeline(unittest.TestCase):
         pipeline.run(self.root)
         path=self.root/'data/processed/integrated_dataset.csv'; df=read_csv(path); df.loc[0,'temperature']=40; df.to_csv(path,index=False,encoding='utf-8-sig')
         with self.assertRaises(AssertionError): validate_dataset.run(Context(self.root))
+
+    def test_intermediate_trace_validation_detects_tampering(self):
+        pipeline.run(self.root)
+        path=self.root/'data/interim/weather_daily.csv'
+        df=read_csv(path)
+        df.loc[0,'rainfall']=1.0
+        df.loc[0,'rainfall_trace']=True
+        df.to_csv(path,index=False,encoding='utf-8-sig')
+        with self.assertRaisesRegex(ValueError,'Trace must have numeric rainfall=0'):
+            validate_dataset.run(Context(self.root))
 
     def test_shared_weather_and_distinct_pm(self):
         pipeline.run(self.root); df=read_csv(self.root/'data/processed/integrated_dataset.csv')

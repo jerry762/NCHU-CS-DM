@@ -67,12 +67,12 @@ def run(root=ROOT):
     start,end = (date.fromisoformat(cfg[k]) for k in ('start_date','end_date'))
     require(start <= end,'Invalid study dates')
     policy = load_selection_policy(cfg)
-    county = policy.county
+    target_counties = policy.counties
     configured = policy.configured_ids
     meta_path = root/'data/raw/stations/aq_stations.json'
     metadata = index_records(load(meta_path),'metadata')
     require(all(norm(r.get('county')) and norm(r.get('sitename')) and norm(r.get('sitetype')) for r in metadata.values()),'Metadata missing county/name/type')
-    current = {sid for sid,r in metadata.items() if county_key(r['county'])==county}
+    current = {sid for sid,r in metadata.items() if county_key(r['county']) in target_counties}
     days = [start+timedelta(days=i) for i in range((end-start).days+1)]
     dates_by_month = defaultdict(list)
     for d in days: dates_by_month[d.isoformat()[:7]].append(d)
@@ -109,14 +109,14 @@ def run(root=ROOT):
                     raw_county=str(row['county'] or ''),raw_name=name,
                     missing_county=not bool(c),missing_name=not bool(name)))
             observations[sid,d].append(row['concentration'])
-            if c==county:
+            if c in target_counties:
                 city_ids.add(sid); local_by_month[month].add(sid)
             elif c: outside_ids.add(sid)
         # Presence of other counties is a sanity check, not proof of a complete nationwide archive.
         require(bool(seen_ids),f'{path.name}: no observations inside period')
         archive_stats.append({'month':month,'file':path.name,'sha256':digest(path),'raw_rows':len(records),
-            'all_station_ids':len(seen_ids),'non_taichung_station_ids':len(outside_ids),
-            'taichung_ids':sorted(local_by_month[month]),'scope_sanity_pass':bool(outside_ids-local_by_month[month])})
+            'all_station_ids':len(seen_ids),'non_target_station_ids':len(outside_ids),
+            'target_ids':sorted(local_by_month[month]),'scope_sanity_pass':bool(outside_ids-local_by_month[month])})
     # Resolve identity gaps using nonempty historical evidence across the entire
     # period, never by silently treating current metadata as historical truth.
     unresolved_identity_ids = set()
@@ -129,10 +129,10 @@ def run(root=ROOT):
             resolution = 'REVIEW_AMBIGUOUS_OR_UNKNOWN_HISTORICAL_COUNTY'
         elif row['missing_county'] and latest_county and latest_county!=historical_county:
             resolution = 'REVIEW_HISTORICAL_METADATA_COUNTY_MISMATCH'
-        elif historical_county==county and not names[sid]:
+        elif historical_county in target_counties and not names[sid]:
             resolution = 'REVIEW_NO_HISTORICAL_NAME'
         else:
-            resolution = 'HISTORICAL_TAICHUNG_EVIDENCE' if historical_county==county else 'HISTORICAL_NON_TAICHUNG_EVIDENCE'
+            resolution = 'HISTORICAL_TARGET_COUNTY_EVIDENCE' if historical_county in target_counties else 'HISTORICAL_NON_TARGET_COUNTY_EVIDENCE'
         if resolution.startswith('REVIEW'):
             unresolved_identity_ids.add(sid)
         row.update(historical_counties=' | '.join(sorted(historical)),
@@ -170,7 +170,8 @@ def run(root=ROOT):
         # English/Chinese aliases in latest metadata are accepted; other names need review.
         aliases={norm(m.get('sitename')),norm(m.get('siteengname'))}-{''}
         unknown_names=sorted(x for x in names[sid] if norm(x) not in aliases)
-        county_consistent=bool(counties[sid]) and counties[sid]=={county}
+        county_consistent=(len(counties[sid]) == 1 and counties[sid] <= target_counties and
+                           (not m or counties[sid] == {county_key(m.get('county'))}))
         evidence.append(StationEvidence(
             station_id=sid, has_metadata=bool(m), in_current_county=sid in current,
             in_historical_county=in_city, station_type=m.get('sitetype',''),
@@ -178,9 +179,10 @@ def run(root=ROOT):
             unexpected_names=tuple(unknown_names), has_historical_name=bool(names[sid]),
             valid_months=valid_months, expected_months=len(month_list),
             valid_days=annual['valid'], expected_days=n, conflict_days=annual['conflict'],
-            unresolved_identity=sid in unresolved_identity_ids))
+            unresolved_identity=sid in unresolved_identity_ids,
+            historical_counties=tuple(sorted(counties[sid]))))
         history.append(dict(aq_station_id=sid,aq_station_name=name,latest_station_type=m.get('sitetype',''),
-            in_latest_taichung_metadata=sid in current,observed_in_taichung=in_city,
+            in_latest_target_metadata=sid in current,observed_in_target_counties=in_city,
             historical_names=' | '.join(sorted(names[sid])),historical_counties=' | '.join(sorted(counties[sid])),
             unexpected_names=' | '.join(unknown_names),first_observed_date=min(observed).isoformat() if observed else '',
             last_observed_date=max(observed).isoformat() if observed else '',
@@ -198,10 +200,10 @@ def run(root=ROOT):
         reasons=';'.join(d.reasons) if d.reasons else 'all_cohort_checks_pass',
         relocation_status='NOT_VERIFIED') for h,d in zip(history,decisions)]
     summary=dict(status='REVIEW' if review_reasons else 'PASS',study_start=start.isoformat(),study_end=end.isoformat(),
-        county=cfg['county'],expected_months=len(month_list),min_completeness=policy.min_completeness,
-        aq_station_types=cfg['aq_station_types'],require_all_months=policy.require_all_months,audit_schema_version='2.1',
+        county_regions=cfg['county_regions'],expected_months=len(month_list),min_completeness=policy.min_completeness,
+        aq_station_types=cfg['aq_station_types'],require_all_months=policy.require_all_months,audit_schema_version='3.0',
         expected_days=len(days),configured_valid_days=sum(int(r['valid_days']) for r in history if r['aq_station_id'] in configured),
-        latest_metadata_ids=sorted(current),historical_taichung_ids=sorted(city_ids),common_station_ids=sorted(current & city_ids),
+        latest_metadata_ids=sorted(current),historical_target_ids=sorted(city_ids),common_station_ids=sorted(current & city_ids),
         configured_ids=sorted(configured),eligible_ids=sorted(eligible_ids),
         historical_only_ids=sorted(city_ids-current),latest_only_ids=sorted(current-city_ids),
         unexpected_historical_ids=sorted(city_ids-configured),review_reasons=review_reasons,
@@ -226,7 +228,7 @@ def run(root=ROOT):
         (tmp/marker).write_text(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
         for p in sorted(tmp.glob('*.csv')): p.replace(out/p.name)
         (tmp/marker).replace(out/marker)
-    print(f'[DISCOVERY] Historical Taichung IDs: {sorted(city_ids)}; latest metadata IDs: {sorted(current)}')
+    print(f'[DISCOVERY] Historical target county IDs: {sorted(city_ids)}; latest metadata IDs: {sorted(current)}')
     print(f'[POLICY] Allowed types: {sorted(policy.allowed_types)}; configured: {sorted(configured)}')
     for h,s in zip(history,selection):
         print(f"[{s['decision']}] {h['aq_station_id']} {h['aq_station_name']}: {h['valid_months']}/{len(month_list)} months; {h['valid_days']}/{n} valid days ({h['completeness']:.2%})")

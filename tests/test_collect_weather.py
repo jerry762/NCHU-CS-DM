@@ -7,6 +7,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/preprocessing'))
 import collect_weather as c
 import validate_weather as qc
+from clean_weather import parse_month
 
 
 class CollectionTests(unittest.TestCase):
@@ -26,6 +27,27 @@ class CollectionTests(unittest.TestCase):
             self.assertTrue(qc.read_month(path, month, list(c.FIELDS)).empty)
         with self.assertRaises(ValueError):
             c.parse_report({'code': 500, 'data': []}, month)
+
+    def test_rainfall_numeric_trace_consistency(self):
+        month = pd.Period('2025-01', freq='M')
+        values = ['T', 't', -9.8, '-9.80', 0, 1.5, -9.6, 'x', None]
+        report = {'code': 200, 'data': [{'dts': [
+            {'DataDate': f'2025-01-{i:02d}', 'AirTemperature': {'Mean': 21},
+             'RelativeHumidity': {'Mean': 75}, 'WindSpeed': {'Mean': 2},
+             'Precipitation': {'Accumulation': value}}
+            for i, value in enumerate(values, 1)]}]}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'test.csv'
+            c.write_report(path, c.parse_report(report, month))
+            quality = qc.read_month(path, month, list(c.FIELDS))
+            cleaned = parse_month(path, str(month))
+            self.assertEqual(quality.Precp.notna().sum(), 6)
+            self.assertEqual(cleaned.rainfall.notna().sum(), 6)
+            pd.testing.assert_series_equal(quality.Precp.reset_index(drop=True), cleaned.rainfall,
+                                           check_names=False)
+            self.assertEqual(cleaned.rainfall_trace.iloc[:6].tolist(),
+                             [True, True, True, True, False, False])
+            self.assertTrue(cleaned.rainfall_trace.iloc[6:].isna().all())
 
     def test_fallback(self):
         df = pd.DataFrame([
