@@ -1,6 +1,6 @@
 """RQ3（氣象 × PM2.5）核心函式測試。全部使用合成資料，不需要正式資料檔。
 
-執行：在 repo 根目錄：python -m unittest discover -s rq3_weather_pm25/tests
+執行：在 repo 根目錄：python -m unittest discover -s weather/tests
 """
 import sys
 import unittest
@@ -10,9 +10,9 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from rq3_weather_pm25 import config as C  # noqa: E402
-from rq3_weather_pm25 import correlation, group_compare, lag_effect  # noqa: E402
-from rq3_weather_pm25.stats_utils import bh_fdr  # noqa: E402
+from weather import config as C  # noqa: E402
+from weather import correlation, group_compare, lag_effect  # noqa: E402
+from weather.stats_utils import bh_fdr  # noqa: E402
 
 SEASON_OF_MONTH = {12: "Winter", 1: "Winter", 2: "Winter", 3: "Spring", 4: "Spring", 5: "Spring",
                    6: "Summer", 7: "Summer", 8: "Summer", 9: "Autumn", 10: "Autumn", 11: "Autumn"}

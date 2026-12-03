@@ -27,8 +27,8 @@
 在 **repo 根目錄**執行。套件以 repo 的 `requirements.txt` 為準（另需 scipy、matplotlib，已包含在內）。
 
 ```bash
-python -m rq3_weather_pm25.run_rq3                          # 約 1 分鐘，輸出到 rq3_weather_pm25/outputs/
-python -m unittest discover -s rq3_weather_pm25/tests  # 6 個單元測試
+python -m weather.run_rq3                   # 約 1 分鐘，輸出到 weather/outputs/
+python -m unittest discover -s weather/tests # 6 個單元測試
 ```
 
 已在 pandas 2.3.3、NumPy 2.0.2、SciPy 1.15.3、matplotlib 3.9.4（repo 鎖定版本）與較新版本上測試通過。
@@ -36,7 +36,7 @@ python -m unittest discover -s rq3_weather_pm25/tests  # 6 個單元測試
 ## 資料夾結構
 
 ```
-rq3_weather_pm25/
+weather/
 ├── README.md            本說明
 ├── RQ3_報告.md           分析報告（方法、結果、討論、限制）
 ├── config.py            路徑、分組門檻、變數中文標籤、顏色、統計設定

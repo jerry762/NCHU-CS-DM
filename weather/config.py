@@ -10,7 +10,7 @@
 from pathlib import Path
 
 # ---------------------------------------------------------------- 路徑
-# 本資料夾（rq3_weather_pm25/）位於 repo 根目錄；資料讀 repo 的 data/processed/，輸出寫在本資料夾內
+# 本資料夾（weather/）位於 repo 根目錄；資料讀 repo 的 data/processed/，輸出寫在本資料夾內
 PKG_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PKG_DIR.parent
 DATA_COMPLETE = REPO_ROOT / "data" / "processed" / "integrated_dataset_complete.csv"

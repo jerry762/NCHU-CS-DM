@@ -1,7 +1,7 @@
 """RQ3 一鍵執行入口。
 
 在 repo 根目錄執行：
-    python -m rq3_weather_pm25.run_rq3
+    python -m weather.run_rq3
 
 依賴：pandas、numpy、scipy、matplotlib（不需要 statsmodels；FDR 為手寫 Benjamini–Hochberg，
 見 stats_utils.bh_fdr）。scikit-posthocs 為選用：有安裝時事後檢定用 Dunn，否則用兩兩
@@ -260,7 +260,7 @@ def main():
         f"套件版本：pandas {pd.__version__}、numpy {np.__version__}、"
         f"scipy {__import__('scipy').__version__}、matplotlib {__import__('matplotlib').__version__}",
         "",
-        "輸出檔案（相對於 rq3_weather_pm25/）：",
+        "輸出檔案（相對於 weather/）：",
         *[f"  [{step}] {name}" for step, name in _outputs],
         "  [紀錄] outputs/tables/rq3_run_log.txt",
     ]
