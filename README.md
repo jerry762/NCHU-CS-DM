@@ -198,9 +198,12 @@ NCHU-CS-DM/
 │   └── processed/                    # 正式資料集與 Manifest
 ├── docs/
 │   └── DM_FinalProject_Proposal.pdf
-├── outputs/
-│   ├── figures/
-│   └── tables/
+├── TimeAndSpaceAnalysis/             # 與資料目錄分開的時空分析專區
+│   ├── run_eda.py
+│   ├── eda_analysis.py
+│   ├── 資料分析方法與結果說明.md
+│   ├── figures/                      # 產生的圖表
+│   └── tables/                       # 產生的統計表
 ├── scripts/
 │   └── reproduce_preprocessing.py    # 唯一正式離線重現入口
 ├── src/
@@ -219,10 +222,9 @@ NCHU-CS-DM/
 │   │   ├── feature_engineering.py
 │   │   ├── validate_dataset.py
 │   │   └── pipeline.py
-│   ├── eda/                         # 待開發
-│   ├── mining/                      # 待開發
+│   ├── mining/                       # 待開發
 │   └── evaluation/                  # 待開發
-├── tests/                           # 6 個測試模組
+├── tests/                           # 7 個測試模組
 ├── requirements.txt
 ├── requirements-lock.txt
 ├── verify.ps1                       # 本機重現性檢查
@@ -479,12 +481,20 @@ git tag -a dataset-v2.0 -m "6205 rows, 6090 complete cases, 17 columns; 60 passi
 | Stage | Status | Expected outputs |
 |---|---|---|
 | Data Preprocessing | 技術驗收完成 | Dataset v2.0、品質報表、Manifest |
-| Exploratory Data Analysis | Next | 描述統計、缺失分析、分布、時空及城鄉比較、相關矩陣 |
+| Exploratory Data Analysis | 基礎分析完成 | 季節／地區比較圖、PM2.5 與氣象 Spearman 相關、統計表 |
 | Data Mining | Planned | K-means、DBSCAN、頻繁樣式、關聯規則 |
 | Evaluation | Planned | Silhouette、分群穩定性、Support / Confidence / Lift、研究解釋 |
 | Final Report & Presentation | Planned | 分析圖表、研究發現、限制與結論 |
 
-EDA 使用 `src/eda/`，探勘與評估分別使用 `src/mining/`、`src/evaluation/`。圖表及結果表輸出至 `outputs/figures/`、`outputs/tables/`。單變量描述統計使用 Full Dataset 的有效觀測；多變量分析使用 Complete-case Dataset。分群前依演算法需要進行尺度標準化，關聯規則所需離散化另於分析階段執行，不修改正式資料集。若進行預測，資料切分須考量時間與測站依賴性。
+執行基礎分析與產圖：
+
+```powershell
+python .\TimeAndSpaceAnalysis\run_eda.py
+```
+
+預設讀取 `data/processed/integrated_dataset.csv`，產生季節 × PM2.5、季節 × 氣象、地區 × PM2.5、地區 × 氣象四組比較圖，以及 PM2.5 與氣象特徵的 Spearman 相關熱圖。圖表中的點是每個空品站在該季節或全年期間的平均值；箱型圖呈現站點間差異，菱形為站點平均。原始日觀測的有效筆數、平均數、中位數及標準差另存統計表。分析程式、圖表與統計表集中於 `TimeAndSpaceAnalysis/`，不寫入資料目錄。
+
+此處採站點平均作為比較單位，避免將同一測站的每日觀測誤解為獨立樣本；區域站數不均（尤其花蓮僅一站）及氣象站共用仍限制解讀。Spearman 熱圖使用五項特徵皆完整的同一批觀測。所有圖表均為描述性關聯，不作因果推論或顯著性結論。此 EDA 不取代後續進階分析：分群前依演算法需要進行尺度標準化，關聯規則所需離散化另於分析階段執行，不修改正式資料集。若進行預測，資料切分須考量時間與測站依賴性。
 
 ## 11. Research Limitations
 
