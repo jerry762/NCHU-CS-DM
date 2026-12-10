@@ -1,0 +1,76 @@
+# PM2.5 群組差異分析（ANOVA Family）
+
+本分支存放 `anova_analysis.py` 及其執行結果圖表，針對 Dataset v2.0（`n = 6,136` 筆有效測站日觀測值）進行 PM2.5 的群組差異統計檢定，回應以下研究問題：
+
+- **RQ1（時間維度）**：PM2.5 濃度在不同季節（`season`）與月份（`month`）之間是否存在顯著差異？
+- **RQ2（空間維度）**：PM2.5 濃度在不同地理區域（`geographic_region`：North / West / South / East）及城鄉類型（`region`：Urban / Suburban）之間是否存在顯著差異？
+- **Experiment A 支援函式**：提供 `compare_clusters()` 供比較不同氣象分群之間的 PM2.5 差異。
+
+---
+
+## 分析架構（三層檢定設計）
+
+`anova_analysis.py` 採用三層互補設計，兼顧母數／無母數檢定、變異數齊性與重複測量問題：
+
+1. **Layer 1 — 單因子檢定（One-way tests on station-days, `n = 6,136`）**
+   - 同時計算 Classic ANOVA、Welch's ANOVA（不假設變異數齊性）、Kruskal-Wallis H 檢定（無母數）與 Brown-Forsythe / Levene 變異數齊性檢定。
+   - 計算效果量（$\eta^2$、$\omega^2$、$\epsilon^2_{\text{KW}}$）並以 Games-Howell 與 Dunn-Holm 進行事後兩兩比較。
+   - 同步於原始尺度（`pm25`）與對數轉換尺度（`log_pm25 = log1p(pm25)`）上檢定。
+2. **Layer 2 — 雙因子變異數分析（Two-way ANOVA on `log_pm25`, Type II SS）**
+   - 檢定 `season × geographic_region` 與 `season × region` 的主效應與交互作用（因各組樣本數不平衡，採用 Type II 平方和）。
+3. **Layer 3 — 強健性驗證（Robustness against pseudo-replication）**
+   - 將資料聚合為測站-月均值（`station-month means`, `n = 204`）重跑單因子與雙因子檢定，避免同測站日資料相依造成偽重複（pseudo-replication）。
+   - 建立以測站為隨機截距的線性混合模型（Linear Mixed Model: `log_pm25 ~ C(season) + C(geographic_region) + C(region)`）。
+
+---
+
+## 主要分析結果
+
+### 1. 單因子檢定摘要（`pm25` 原始尺度，`n = 6,136`）
+
+| 因子 (`factor`) | 組數 (`k`) | Welch's $F$ | Welch $p$ | Kruskal $p$ | $\omega^2$ | $\epsilon^2_{\text{KW}}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `season` | 4 | 492.96 | $3.52 \times 10^{-264}$ | $1.45 \times 10^{-200}$ | 0.1469 | 0.1511 |
+| `month` | 12 | 160.74 | $6.07 \times 10^{-278}$ | $1.72 \times 10^{-238}$ | 0.1884 | 0.1865 |
+| `geographic_region` | 4 | 217.36 | $1.30 \times 10^{-118}$ | $3.25 \times 10^{-72}$ | 0.0475 | 0.0545 |
+| `region` (Urban vs Suburban) | 2 | 1.46 | 0.2265 | 0.6952 | 0.0001 | 0.0000 |
+
+- **季節與月份（RQ1）**：PM2.5 呈現明顯季節性，春季（平均 14.66 μg/m³）與冬季（14.47 μg/m³）顯著高於秋季（10.80 μg/m³）與夏季（8.06 μg/m³）；Games-Howell 事後檢定顯示除了春、冬之間無顯著差異（$p_{\text{adj}} = 0.905$）外，其餘季節兩兩比較皆達顯著（$p_{\text{adj}} < 10^{-12}$）。
+- **地理區域與城鄉差異（RQ2）**：西部（13.46 μg/m³）與南部（13.01 μg/m³）平均高於北部（11.34 μg/m³），東部最低（7.08 μg/m³）；Urban（11.91 μg/m³）與 Suburban（12.13 μg/m³）之間則無顯著差異（$p = 0.2265$）。
+
+### 2. 雙因子交互作用與強健性驗證
+
+- **雙因子 ANOVA（`log_pm25`）**：`season × geographic_region` 交互作用顯著（$F(9, 6120) = 26.79, p = 6.55 \times 10^{-46}, \text{partial }\eta^2 = 0.0379$），顯示不同季節在各地理區域的變化幅度並不相同。
+- **測站-月均值強健性檢定（`n = 204`）**：`season`（Welch $F = 56.07, p = 1.51 \times 10^{-21}, \omega^2 = 0.3301$）與 `geographic_region`（Welch $F = 33.79, p = 1.34 \times 10^{-12}, \omega^2 = 0.0961$）依然高度顯著，而 `region` 仍不顯著（$p = 0.7530$）。
+
+---
+
+## 結果圖表
+
+### 各因子 PM2.5 分布箱型圖（含平均數菱形標記）
+![PM2.5 Boxplots by Factor](figures/anova_boxplots.png)
+
+### 季節 × 地理區域交互作用圖
+![Season x Geographic Region Interaction](figures/anova_interaction_season_geo.png)
+
+### 殘差常態性 Q-Q 圖（原始尺度 vs 對數轉換尺度）
+![Q-Q Plot of Residuals](figures/anova_qq_residuals.png)
+
+---
+
+## 檔案結構與執行方式
+
+```text
+.
+├── README.md
+├── anova_analysis.py
+└── figures/
+    ├── anova_boxplots.png
+    ├── anova_interaction_season_geo.png
+    └── anova_qq_residuals.png
+```
+
+> 若要在完整專案目錄下重新執行分析（需先切換至包含 `data/processed/integrated_dataset.csv` 的環境，並將 `anova_analysis.py` 置於 `src/eda/`）：
+> ```bash
+> python src/eda/anova_analysis.py
+> ```
