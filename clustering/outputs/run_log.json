@@ -1,0 +1,39 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "sklearn": "1.6.1",
+  "pandas": "2.3.2",
+  "numpy": "2.3.2",
+  "scipy": "1.15.3",
+  "n_rows": 6090,
+  "random_state": 42,
+  "n_init": 10,
+  "n_kmeans_runs": 35,
+  "n_dbscan_runs": 10,
+  "kmeans_fit_time_total_s": 1.5844877199793699,
+  "stability_time_total_s": 35.419535799941514,
+  "selected_k": {
+    "A-log": {
+      "rule1_silhouette": 2,
+      "rule2_sil_tol_min_db": 5
+    },
+    "A-raw": {
+      "rule1_silhouette": 3,
+      "rule2_sil_tol_min_db": 3
+    },
+    "B-log": {
+      "rule1_silhouette": 5,
+      "rule2_sil_tol_min_db": 6
+    },
+    "B-raw": {
+      "rule1_silhouette": 3,
+      "rule2_sil_tol_min_db": 3
+    },
+    "A-within_season": {
+      "rule1_silhouette": 2,
+      "rule2_sil_tol_min_db": 2
+    }
+  },
+  "total_runtime_s": 69.6724150999944
+}

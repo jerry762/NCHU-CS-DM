@@ -1,0 +1,11 @@
+﻿experiment,preprocess,rule,k
+A,log,rule1_silhouette,2
+A,log,rule2_sil_tol_min_db,5
+A,raw,rule1_silhouette,3
+A,raw,rule2_sil_tol_min_db,3
+B,log,rule1_silhouette,5
+B,log,rule2_sil_tol_min_db,6
+B,raw,rule1_silhouette,3
+B,raw,rule2_sil_tol_min_db,3
+A,within_season,rule1_silhouette,2
+A,within_season,rule2_sil_tol_min_db,2
