@@ -1,0 +1,100 @@
+{
+ "n": 6136,
+ "global_upper": 29.7,
+ "global_n": 125,
+ "grouped_n": 82,
+ "rate_pct_by_season_global": {
+  "Spring": 1.54,
+  "Summer": 0.0,
+  "Autumn": 0.78,
+  "Winter": 5.9
+ },
+ "rate_pct_by_geo_global": {
+  "North": 1.11,
+  "West": 1.61,
+  "South": 5.8,
+  "East": 0.27
+ },
+ "rate_pct_by_season_grouped": {
+  "Spring": 0.19,
+  "Summer": 0.65,
+  "Autumn": 1.75,
+  "Winter": 2.78
+ },
+ "rate_pct_by_geo_grouped": {
+  "North": 1.76,
+  "West": 0.5,
+  "South": 0.92,
+  "East": 3.3
+ },
+ "sensitivity_n": {
+  "1.5": 82,
+  "2.0": 43,
+  "3.0": 5
+ },
+ "alt_grouping_n": 102,
+ "jaccard": 0.658,
+ "share_of_main_also_flagged": 0.89,
+ "regional_event_pct": 78.6,
+ "adjacent_day_pct": 31.7,
+ "weather_deviation": {
+  "wind_speed": {
+   "anomaly_mean_dev": -0.252,
+   "other_mean_dev": 0.003,
+   "mannwhitney_p": 0.039585877461889615
+  },
+  "rainfall": {
+   "anomaly_mean_dev": -4.631,
+   "other_mean_dev": 0.063,
+   "mannwhitney_p": 0.01812996347988583
+  },
+  "humidity": {
+   "anomaly_mean_dev": -4.651,
+   "other_mean_dev": 0.063,
+   "mannwhitney_p": 0.0001987343588060788
+  },
+  "temperature": {
+   "anomaly_mean_dev": -1.425,
+   "other_mean_dev": 0.019,
+   "mannwhitney_p": 0.001314721994180361
+  }
+ },
+ "top_event_days": [
+  {
+   "date": "2025-01-22",
+   "stations": 9,
+   "max_pm25": 47.0,
+   "regions": "North,West"
+  },
+  {
+   "date": "2025-02-17",
+   "stations": 9,
+   "max_pm25": 37.0,
+   "regions": "North,East"
+  },
+  {
+   "date": "2025-11-28",
+   "stations": 9,
+   "max_pm25": 29.6,
+   "regions": "North,East"
+  },
+  {
+   "date": "2025-11-25",
+   "stations": 9,
+   "max_pm25": 27.4,
+   "regions": "North,East"
+  },
+  {
+   "date": "2025-02-27",
+   "stations": 8,
+   "max_pm25": 43.0,
+   "regions": "North,West"
+  },
+  {
+   "date": "2025-02-26",
+   "stations": 7,
+   "max_pm25": 32.0,
+   "regions": "North"
+  }
+ ]
+}
