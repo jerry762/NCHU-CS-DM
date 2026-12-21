@@ -100,3 +100,12 @@ LAG_VARS = ["rainfall", "wind_speed"]
 FIG_DPI = 200
 CJK_FONT_CANDIDATES = ["Microsoft JhengHei", "Microsoft JhengHei UI", "Noto Sans CJK TC",
                        "Noto Sans TC", "PingFang TC", "Heiti TC", "SimHei"]
+
+# ---------------------------------------------------------------- 天氣型態（weather_type.py）
+CALM_WIND_THRESHOLD = None     # None = 用全體 wind_speed 中位數（目前為 1.5 m/s）；實際值寫入 table_8e
+RAIN_THRESHOLD = 0.0           # rainfall > 0 為有雨
+HIGH_PM25 = 30.0               # 高污染日門檻（μg/m³）
+WHO_PM25_24H = 15.0            # WHO 24 小時建議值，只用來畫參考線與計算超過比例
+TYPE_ORDER = ["靜風無雨", "靜風有雨", "有風無雨", "有風有雨"]
+TYPE_COLORS = {"靜風無雨": "#1F4E5F", "靜風有雨": "#56689A", "有風無雨": "#8C98B8", "有風有雨": "#DCE3EA"}
+MIN_CELL_N = 10                # 測站 × 型態 樣本數低於此值不計算中位數

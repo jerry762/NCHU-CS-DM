@@ -23,7 +23,8 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
-from . import correlation, describe, group_compare, lag_effect, load_data, plots
+from . import (correlation, describe, group_compare, lag_effect, load_data, partial_corr, plots,
+               plots_type, weather_type)
 
 _outputs: list[tuple[str, str]] = []
 
@@ -170,6 +171,31 @@ def write_summary(corr_tbl, station_sum, tests_tbl, posthoc_tbl, missing_tbl, ze
     print(f"  [摘要] {path.relative_to(C.REPO_ROOT)}")
 
 
+def run_type_and_partial(df: pd.DataFrame):
+    """步驟 7：偏相關；步驟 8：天氣型態（靜風／有風 × 無雨／有雨）。"""
+    n = len(df)
+    print(f"步驟 7：偏相關（block bootstrap {C.N_BOOTSTRAP} 次）")
+    partial = partial_corr.partial_correlation_table(df)
+    _save_table(partial, "table_7_partial_correlation.csv", "步驟 7")
+    _save_fig(plots_type.plot_partial_corr, "fig_7_partial_corr.png", "步驟 7", partial, n)
+
+    print("步驟 8：天氣型態")
+    threshold = weather_type.calm_threshold(df)
+    df_t = weather_type.classify(df, threshold)
+    summary = weather_type.type_summary(df_t)
+    by_season = weather_type.type_by_season(df_t)
+    by_station = weather_type.type_by_station(df_t)
+    _save_table(summary, "table_8a_type_summary.csv", "步驟 8")
+    _save_table(by_season, "table_8b_type_by_season.csv", "步驟 8")
+    _save_table(by_station, "table_8c_type_by_station.csv", "步驟 8")
+    _save_table(weather_type.type_tests(df_t), "table_8d_type_tests.csv", "步驟 8")
+    _save_table(weather_type.thresholds_table(threshold), "table_8e_thresholds.csv", "步驟 8")
+    _save_fig(plots_type.plot_type_boxplot, "fig_6a_type_boxplot.png", "步驟 8", df_t, summary)
+    _save_fig(plots_type.plot_high_pollution_share, "fig_6b_high_pollution_share.png", "步驟 8", summary)
+    _save_fig(plots_type.plot_type_by_season, "fig_6c_type_by_season.png", "步驟 8", df_t, by_season)
+    _save_fig(plots_type.plot_station_dumbbell, "fig_6d_station_dumbbell.png", "步驟 8", by_station, n)
+
+
 def main():
     t0 = time.time()
     started = datetime.now()
@@ -244,6 +270,8 @@ def main():
     print("產生摘要與執行紀錄")
     write_summary(corr_tbl, station_sum, tests_tbl, posthoc_tbl, missing, zero_rain, lag_tbl,
                   len(df), use_zh)
+
+    run_type_and_partial(df)
 
     log = [
         "RQ3 執行紀錄",

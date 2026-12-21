@@ -1,7 +1,7 @@
 RQ3 執行紀錄
-開始時間：2026-12-03 16:23:17
-結束時間：2026-12-03 16:23:48
-耗時：31.5 秒
+開始時間：2026-12-22 00:15:27
+結束時間：2026-12-22 00:15:46
+耗時：18.8 秒
 主要分析資料：data/processed/integrated_dataset_complete.csv（6,090 列）
 缺值摘要資料：data/processed/integrated_dataset.csv（6,205 列）
 空品站數：17；氣象站數：16
@@ -33,4 +33,15 @@ RUN_LAG：True
   [步驟 5] outputs/figures/fig_5_scatter_rainfall.png
   [步驟 6] outputs/tables/table_6_lag_correlation.csv
   [摘要] outputs/tables/rq3_summary.md
+  [步驟 7] outputs/tables/table_7_partial_correlation.csv
+  [步驟 7] outputs/figures/fig_7_partial_corr.png
+  [步驟 8] outputs/tables/table_8a_type_summary.csv
+  [步驟 8] outputs/tables/table_8b_type_by_season.csv
+  [步驟 8] outputs/tables/table_8c_type_by_station.csv
+  [步驟 8] outputs/tables/table_8d_type_tests.csv
+  [步驟 8] outputs/tables/table_8e_thresholds.csv
+  [步驟 8] outputs/figures/fig_6a_type_boxplot.png
+  [步驟 8] outputs/figures/fig_6b_high_pollution_share.png
+  [步驟 8] outputs/figures/fig_6c_type_by_season.png
+  [步驟 8] outputs/figures/fig_6d_station_dumbbell.png
   [紀錄] outputs/tables/rq3_run_log.txt

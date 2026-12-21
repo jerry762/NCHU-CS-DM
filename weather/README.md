@@ -16,9 +16,20 @@
 
 溫度的全體相關主要反映季節差異；分季節計算後接近 0 或轉正（詳見報告 3.3 節）。
 
+**天氣型態**（靜風＝風速 ≤ 1.5 m/s；有雨＝雨量 > 0 mm；高污染日＝PM2.5 > 30 μg/m³ 的測站日）
+
+| 型態 | n | 佔全年 | PM2.5 中位數 | 高污染日 | 佔全體高污染日 |
+|---|---:|---:|---:|---:|---:|
+| 靜風無雨 | 2,079 | 34.1% | 14.7 | 79 | **71.2%** |
+| 靜風有雨 | 1,038 | 17.0% | 9.9 | 14 | 12.6% |
+| 有風無雨 | 1,998 | 32.8% | 9.3 | 17 | 15.3% |
+| 有風有雨 | 975 | 16.0% | 6.4 | 1 | 0.9% |
+
+**偏相關**（控制月份、測站與其他三項氣象後）：風速 −0.43、相對濕度 −0.15、雨量 −0.13、溫度 −0.03（95% CI 包含 0）。
+
 ## 範圍
 
-- **負責**：RQ3 氣象 × PM2.5 關聯（相關分析、測站一致性、天氣分組比較、落後效應）。
+- **負責**：RQ3 氣象 × PM2.5 關聯（相關分析、測站一致性、天氣分組比較、落後效應、偏相關、天氣型態）。
 - **不包含**：RQ1／RQ2 時間與地區趨勢、RQ4 分群、RQ5 關聯規則與異常偵測（其他組員負責）。
 - **輸入**：repo 的 `data/processed/integrated_dataset_complete.csv`（主要分析）與 `integrated_dataset.csv`（缺值摘要、落後變數）。只讀取，不修改。
 
@@ -28,8 +39,11 @@
 
 ```bash
 python -m weather.run_rq3                   # 約 1 分鐘，輸出到 weather/outputs/
-python -m unittest discover -s weather/tests # 6 個單元測試
+python -m unittest discover -s weather/tests # 13 個單元測試
 ```
+
+`run_rq3` 會一次跑完全部步驟，包含步驟 7（偏相關）與步驟 8（天氣型態），沒有另外的入口。
+matplotlib 版本不同時，PNG 的位元內容會改變；要避免既有圖檔出現無意義的 git 差異，請用 repo 鎖定版本執行。
 
 已在 pandas 2.3.3、NumPy 2.0.2、SciPy 1.15.3、matplotlib 3.9.4（repo 鎖定版本）與較新版本上測試通過。
 
@@ -45,14 +59,36 @@ weather/
 ├── correlation.py       步驟 2、3：三層相關、block bootstrap CI、測站一致性
 ├── group_compare.py     步驟 4：分組比較（Mann–Whitney、Kruskal–Wallis、事後檢定）
 ├── lag_effect.py        步驟 6：前一日落後效應
-├── plots.py             所有繪圖
+├── partial_corr.py      步驟 7：偏相關（控制月份、測站、其他氣象）與 block bootstrap CI
+├── weather_type.py      步驟 8：天氣型態分類、摘要、季節／測站比較、檢定
+├── plots.py             步驟 1～5 的繪圖
+├── plots_type.py        步驟 7、8 的繪圖（fig_6a～6d、fig_7）
 ├── stats_utils.py       Benjamini–Hochberg FDR、強度標籤
 ├── run_rq3.py           一鍵執行入口
 ├── tests/test_rq3.py    單元測試（合成資料）
+├── tests/test_weather_type.py  天氣型態與偏相關測試（正式資料）
 └── outputs/
-    ├── figures/         9 張圖（PNG，dpi 200）
-    └── tables/          13 張表（CSV，UTF-8-SIG）、rq3_summary.md、rq3_run_log.txt
+    ├── figures/         14 張圖（PNG，dpi 200）
+    └── tables/          17 張表（CSV，UTF-8-SIG）、rq3_summary.md、rq3_run_log.txt
 ```
+
+### 天氣型態與偏相關的輸出檔
+
+| 檔案 | 內容 |
+|---|---|
+| `tables/table_7_partial_correlation.csv` | 偏相關：2 種控制 × 4 變數，附 95% CI 與單獨看的 Spearman ρ |
+| `tables/table_8a_type_summary.csv` | 4 型與全體的 PM2.5 摘要、高污染日佔比（`pct_` 欄位單位為 %） |
+| `tables/table_8b_type_by_season.csv` | 季節 × 型態；`median_ratio` 為靜風無雨 ÷ 有風有雨 |
+| `tables/table_8c_type_by_station.csv` | 測站 × 型態；n < 10 的中位數留空。`calm_dry_gt_windy_rain` 套用此下限，`..._all_n` 不套用 |
+| `tables/table_8d_type_tests.csv` | Kruskal–Wallis（四型）、Mann–Whitney（靜風無雨 vs 有風有雨） |
+| `tables/table_8e_thresholds.csv` | 實際使用的門檻 |
+| `figures/fig_6a_type_boxplot.png` | 4 型的 PM2.5 分布 |
+| `figures/fig_6b_high_pollution_share.png` | 全部測站日與高污染日的型態佔比 |
+| `figures/fig_6c_type_by_season.png` | 四季 × 4 型 |
+| `figures/fig_6d_station_dumbbell.png` | 各站靜風無雨與有風有雨的中位數差距 |
+| `figures/fig_7_partial_corr.png` | 單獨看與控制後的相關係數 |
+
+門檻、型態順序與顏色在 `config.py` 的「天氣型態」區塊。
 
 ## 給其他組員
 
