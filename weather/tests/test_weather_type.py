@@ -44,6 +44,17 @@ class TestWeatherType(RealDataTest):
         self.assertAlmostEqual(types["pct_of_all_high"].sum(), 100)
         self.assertEqual(s.loc["全體", "n_high"], 111)
 
+    def test_season_shares(self):
+        tbl = weather_type.type_by_season(self.df_t)
+        self.assertEqual(tbl.groupby("season")["n_high"].sum().to_dict(), {"春": 20, "夏": 0, "秋": 10, "冬": 81})
+        for season, g in tbl.groupby("season"):
+            self.assertAlmostEqual(g["pct_of_season_days"].sum(), 100, delta=0.01)
+            if g["n_high"].sum():
+                self.assertAlmostEqual(g["pct_of_season_high"].sum(), 100, delta=0.01)
+            else:
+                self.assertEqual(season, "夏")
+                self.assertTrue(g["pct_of_season_high"].isna().all())
+
     def test_station_small_cells_are_nan(self):
         tbl = weather_type.type_by_station(self.df_t)
         self.assertEqual(len(tbl), C.EXPECTED_N_STATIONS)

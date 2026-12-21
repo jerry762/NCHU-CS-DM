@@ -58,15 +58,25 @@ def type_summary(df_t: pd.DataFrame) -> pd.DataFrame:
 
 
 def type_by_season(df_t: pd.DataFrame) -> pd.DataFrame:
-    """table_8b：季節 × 型態。median_ratio = 該季 靜風無雨中位數 ÷ 有風有雨中位數（同季各列相同）。"""
+    """table_8b：季節 × 型態。
+
+    - median_ratio：該季 靜風無雨中位數 ÷ 有風有雨中位數（同季各列相同）
+    - pct_of_season_days：該型佔該季測站日的比例（%）
+    - pct_of_season_high：該季高污染日中落在該型的比例（%）；該季沒有高污染日時為 NaN
+    """
     rows = []
     for s in C.SEASON_ORDER:
-        groups = _pm25_by_type(df_t[df_t["season"] == s])
+        sub = df_t[df_t["season"] == s]
+        season_high = int((sub[C.TARGET] > C.HIGH_PM25).sum())
+        groups = _pm25_by_type(sub)
         ratio = groups[HIGHEST].median() / groups[LOWEST].median()
         for tp, y in groups.items():
+            n_high = int((y > C.HIGH_PM25).sum())
             rows.append(dict(season=C.SEASON_LABELS_ZH[s], weather_type=tp, n=len(y),
                              median=y.median(), q1=y.quantile(0.25), q3=y.quantile(0.75),
-                             n_high=int((y > C.HIGH_PM25).sum()), median_ratio=ratio))
+                             n_high=n_high, median_ratio=ratio,
+                             pct_of_season_days=100 * len(y) / len(sub),
+                             pct_of_season_high=100 * n_high / season_high if season_high else np.nan))
     return pd.DataFrame(rows)
 
 

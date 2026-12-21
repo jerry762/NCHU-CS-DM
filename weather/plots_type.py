@@ -237,7 +237,7 @@ def plot_partial_corr(tbl: pd.DataFrame, n_total: int, path):
     fig, ax = plt.subplots(figsize=(11, 6.2))
     series = [("spearman_rho", "spearman_ci_low", "spearman_ci_high", 0.19, "#B9BEC5",
                t("單獨看（Spearman ρ）", "Alone (Spearman ρ)")),
-              ("partial_rho", "ci_low", "ci_high", -0.19, "#4C72B0",
+              ("partial_rho", "ci_low", "ci_high", -0.19, "#1F4E5F",
                t("控制後（偏相關 ρ）", "Controlled (partial ρ)"))]
     for col, low, high, offset, color, label in series:
         for i, v in enumerate(order):
@@ -256,8 +256,8 @@ def plot_partial_corr(tbl: pd.DataFrame, n_total: int, path):
     _clean(ax, "x")
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, fontsize=11)
     return _finish(fig, path,
-                   t("控制其他因素後，風速的關聯更強，溫度的關聯接近 0",
-                     "After controls, wind is stronger and temperature is near zero"),
+                   t("控制其他因素後，風速的關聯略為增強，溫度的關聯接近 0",
+                     "After controls, wind is slightly stronger and temperature is near zero"),
                    t("控制月份、測站與其他三項氣象；誤差線為 95% CI（日期 block bootstrap）",
                      "Controls: month, station, other weather variables; bars = 95% CI (block bootstrap by date)"),
                    n_total)
