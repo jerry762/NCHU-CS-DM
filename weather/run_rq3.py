@@ -24,7 +24,7 @@ import pandas as pd
 
 from . import config as C
 from . import (correlation, describe, group_compare, lag_effect, load_data, partial_corr, plots,
-               plots_type, weather_type)
+               plots_type, rain_humidity, weather_type)
 
 _outputs: list[tuple[str, str]] = []
 
@@ -172,7 +172,7 @@ def write_summary(corr_tbl, station_sum, tests_tbl, posthoc_tbl, missing_tbl, ze
 
 
 def run_type_and_partial(df: pd.DataFrame):
-    """步驟 7：偏相關；步驟 8：天氣型態（靜風／有風 × 無雨／有雨）。"""
+    """步驟 7：偏相關；步驟 8：天氣型態（靜風／有風 × 無雨／有雨）；步驟 9：雨量 vs 相對濕度。"""
     n = len(df)
     print(f"步驟 7：偏相關（block bootstrap {C.N_BOOTSTRAP} 次）")
     partial = partial_corr.partial_correlation_table(df)
@@ -190,10 +190,16 @@ def run_type_and_partial(df: pd.DataFrame):
     _save_table(by_station, "table_8c_type_by_station.csv", "步驟 8")
     _save_table(weather_type.type_tests(df_t), "table_8d_type_tests.csv", "步驟 8")
     _save_table(weather_type.thresholds_table(threshold), "table_8e_thresholds.csv", "步驟 8")
+    _save_table(weather_type.high_pollution_dates(df_t), "table_8f_high_pollution_dates.csv", "步驟 8")
     _save_fig(plots_type.plot_type_boxplot, "fig_6a_type_boxplot.png", "步驟 8", df_t, summary)
     _save_fig(plots_type.plot_high_pollution_share, "fig_6b_high_pollution_share.png", "步驟 8", summary)
     _save_fig(plots_type.plot_type_by_season, "fig_6c_type_by_season.png", "步驟 8", df_t, by_season)
     _save_fig(plots_type.plot_station_dumbbell, "fig_6d_station_dumbbell.png", "步驟 8", by_station, n)
+
+    print("步驟 9：雨量 vs 相對濕度")
+    _save_table(rain_humidity.humidity_by_rain(df), "table_9a_humidity_by_rain.csv", "步驟 9")
+    _save_table(rain_humidity.scheme_comparison(df_t), "table_9b_scheme_comparison.csv", "步驟 9")
+    _save_table(rain_humidity.partial_by_season(df), "table_9c_partial_by_season.csv", "步驟 9")
 
 
 def main():

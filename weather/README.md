@@ -41,10 +41,10 @@
 
 ```bash
 python -m weather.run_rq3                   # 約 1 分鐘，輸出到 weather/outputs/
-python -m unittest discover -s weather/tests # 14 個單元測試
+python -m unittest discover -s weather/tests # 18 個單元測試
 ```
 
-`run_rq3` 會一次跑完全部步驟，包含步驟 7（偏相關）與步驟 8（天氣型態），沒有另外的入口。
+`run_rq3` 會一次跑完全部步驟，包含步驟 7（偏相關）、步驟 8（天氣型態）與步驟 9（雨量 vs 相對濕度），沒有另外的入口。
 matplotlib 版本不同時，PNG 的位元內容會改變；要避免既有圖檔出現無意義的 git 差異，請用 repo 鎖定版本執行。
 
 已在 pandas 2.3.3、NumPy 2.0.2、SciPy 1.15.3、matplotlib 3.9.4（repo 鎖定版本）與較新版本上測試通過。
@@ -62,16 +62,18 @@ weather/
 ├── group_compare.py     步驟 4：分組比較（Mann–Whitney、Kruskal–Wallis、事後檢定）
 ├── lag_effect.py        步驟 6：前一日落後效應
 ├── partial_corr.py      步驟 7：偏相關（控制月份、測站、其他氣象）與 block bootstrap CI
-├── weather_type.py      步驟 8：天氣型態分類、摘要、季節／測站比較、檢定
+├── weather_type.py      步驟 8：天氣型態分類、摘要、季節／測站比較、檢定、高污染日彙總
+├── rain_humidity.py     步驟 9：雨量 vs 相對濕度（分型效果比較、各季節偏相關）
 ├── plots.py             步驟 1～5 的繪圖
 ├── plots_type.py        步驟 7、8 的繪圖（fig_6a～6d、fig_7）
 ├── stats_utils.py       Benjamini–Hochberg FDR、強度標籤
 ├── run_rq3.py           一鍵執行入口
 ├── tests/test_rq3.py    單元測試（合成資料）
 ├── tests/test_weather_type.py  天氣型態與偏相關測試（正式資料）
+├── tests/test_rain_humidity.py  雨量 vs 濕度、高污染日彙總測試（正式資料）
 └── outputs/
     ├── figures/         14 張圖（PNG，dpi 200）
-    └── tables/          17 張表（CSV，UTF-8-SIG）、rq3_summary.md、rq3_run_log.txt
+    └── tables/          21 張表（CSV，UTF-8-SIG）、rq3_summary.md、rq3_run_log.txt
 ```
 
 ### 天氣型態與偏相關的輸出檔
@@ -84,6 +86,10 @@ weather/
 | `tables/table_8c_type_by_station.csv` | 測站 × 型態；n < 10 的中位數留空。`calm_dry_gt_windy_rain` 套用此下限，`..._all_n` 不套用 |
 | `tables/table_8d_type_tests.csv` | Kruskal–Wallis（四型）、Mann–Whitney（靜風無雨 vs 有風有雨） |
 | `tables/table_8e_thresholds.csv` | 實際使用的門檻 |
+| `tables/table_8f_high_pollution_dates.csv` | 高污染測站日依日曆日彙總（當天超標站數、最大值、各型態站數） |
+| `tables/table_9a_humidity_by_rain.csv` | ρ(濕度, PM2.5)，分全部／無雨日／有雨日；另附 ρ(雨量, 濕度) |
+| `tables/table_9b_scheme_comparison.csv` | 「風 × 雨」與「風 × 濕度」兩種分法的 ε² 與高污染佔比 |
+| `tables/table_9c_partial_by_season.csv` | 各季節內的偏相關：4 季 × 2 種控制 × 4 變數 |
 | `figures/fig_6a_type_boxplot.png` | 4 型的 PM2.5 分布 |
 | `figures/fig_6b_high_pollution_share.png` | 全部測站日與高污染日的型態佔比 |
 | `figures/fig_6c_type_by_season.png` | 四季 × 4 型 |

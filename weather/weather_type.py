@@ -149,3 +149,19 @@ def thresholds_table(threshold: float) -> pd.DataFrame:
         dict(item="WHO 24 小時建議值", variable="pm25", threshold=C.WHO_PM25_24H, unit="μg/m³",
              source="config 指定", definition="參考線與超過比例：> 門檻"),
     ])
+
+
+def high_pollution_dates(df_t: pd.DataFrame) -> pd.DataFrame:
+    """table_8f：高污染測站日（PM2.5 > HIGH_PM25）依日曆日彙總，每列一天。
+
+    n_stations 為當天超標站數，型態欄位為其中各型態的站數。
+    """
+    high = df_t[df_t[C.TARGET] > C.HIGH_PM25]
+    out = high.groupby("date").agg(n_stations=(C.TARGET, "size"), max_pm25=(C.TARGET, "max"),
+                                   season=("season", "first"))
+    out["season"] = out["season"].map(C.SEASON_LABELS_ZH)
+    for tp in C.TYPE_ORDER:
+        out[tp] = (high["weather_type"] == tp).groupby(high["date"]).sum()
+    out = out.reset_index()
+    out["date"] = out["date"].dt.strftime(C.DATE_FORMAT)
+    return out
