@@ -38,7 +38,7 @@
 |---|---|
 | RQ1：PM2.5 是否呈現月別及季節差異？ | Temporal Analysis、Seasonal Statistics |
 | RQ2：不同地區與城鄉分類的 PM2.5 是否存在差異？ | Spatial Analysis、Group Comparison |
-| RQ3：氣象條件與 PM2.5 具有何種關聯？ | Pearson、Spearman、Scatter Plot |
+| RQ3：氣象條件與 PM2.5 具有何種關聯？ | Spearman、偏相關、天氣型態（風 × 雨） |
 | RQ4：能否辨識具有共同特徵的污染型態？ | K-means、DBSCAN |
 | RQ5：哪些氣象與污染條件經常共同出現？ | Frequent Pattern Mining、Association Rule Mining |
 

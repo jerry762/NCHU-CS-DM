@@ -3,7 +3,6 @@
 本資料夾是期末專題研究問題 **RQ3** 的完整成果，回答一個問題：**什麼樣的天氣，空氣比較差？** 分析程式、測試、圖表與報告都放在這裡，不修改 repo 其他任何檔案。
 
 📄 **分析報告：[RQ3_報告.md](RQ3_報告.md)**
-📊 **自動數字摘要（步驟 1～6）：[outputs/tables/rq3_summary.md](outputs/tables/rq3_summary.md)**
 
 ## 主要結果（全體，6,090 筆測站日）
 
@@ -72,8 +71,8 @@ weather/
 ├── tests/test_weather_type.py  天氣型態與偏相關測試（正式資料）
 ├── tests/test_rain_humidity.py  雨量 vs 濕度、高污染日彙總測試（正式資料）
 └── outputs/
-    ├── figures/         14 張圖（PNG，dpi 200）
-    └── tables/          21 張表（CSV，UTF-8-SIG）、rq3_summary.md、rq3_run_log.txt
+    ├── figures/         11 張圖（PNG，dpi 200）
+    └── tables/          21 張表（CSV，UTF-8-SIG）、rq3_run_log.txt
 ```
 
 ### 天氣型態與偏相關的輸出檔
