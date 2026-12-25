@@ -128,16 +128,6 @@ def _annot_heatmap(ax, mat, row_labels, col_labels, cmap="RdBu_r"):
     return im
 
 
-def plot_corr_heatmap_overall(corr: pd.DataFrame, path):
-    fig, ax = plt.subplots(figsize=(8.5, 7))
-    labels = [var_label(v) for v in corr.columns]
-    im = _annot_heatmap(ax, corr.to_numpy(), labels, labels)
-    ax.set_xticklabels(labels, rotation=30, ha="right")
-    fig.colorbar(im, ax=ax, label="Spearman ρ")
-    return _finish(fig, path, "步驟 2：全體資料 Spearman 相關矩陣",
-                   "Step 2: Spearman correlation matrix (all data)")
-
-
 def plot_corr_by_group(tbl: pd.DataFrame, layer: str, path):
     sub = tbl[tbl["layer"] == layer]
     if layer == "季節":
@@ -234,41 +224,6 @@ def plot_group_boxplots(df_g: pd.DataFrame, thresholds: pd.DataFrame, path):
     return _finish(fig, path, "步驟 4：依天氣條件分組的 PM2.5 分布",
                    "Step 4: PM2.5 by weather-condition group",
                    extra_note=t("門檻依全體資料三分位數", "thresholds = overall tertiles"))
-
-
-def plot_rain_by_season(df_g: pd.DataFrame, path):
-    fig, ax = plt.subplots(figsize=(12, 6.5))
-    data, pos, cols, labels, ticks = [], [], [], [], []
-    for i, s in enumerate(C.SEASON_ORDER):
-        sub = df_g[df_g["season"] == s]
-        for j, lv in enumerate(["no_rain", "rain"]):
-            d = sub.loc[sub["grp_rainfall"] == lv, C.TARGET].to_numpy()
-            data.append(d)
-            pos.append(i * 3 + j + 1)
-            cols.append(C.SEASON_COLORS[s])
-            labels.append(f"{level_label(lv)}\n(n={len(d)})")
-        ticks.append(i * 3 + 1.5)
-    bp = _box(ax, data, labels, cols, positions=pos, widths=0.75)
-    for k, patch in enumerate(bp["boxes"]):
-        if k % 2 == 1:
-            patch.set_hatch("//")
-        else:
-            patch.set_alpha(0.45)
-    for p, d in zip(pos, data):
-        if len(d):
-            ax.text(p, np.median(d), f"{np.median(d):.1f}", ha="center", va="bottom", fontsize=8,
-                    fontweight="bold")
-    for i, s in enumerate(C.SEASON_ORDER):
-        ax.text(ticks[i], 1.01, season_label(s), transform=ax.get_xaxis_transform(), ha="center",
-                fontsize=12, fontweight="bold", color=C.SEASON_COLORS[s])
-    ax.set_ylabel(var_label(C.TARGET))
-    ax.grid(axis="y", alpha=0.3)
-    handles = [Patch(facecolor="white", edgecolor="black", label=t("無雨（淺色）", "No rain (light)")),
-               Patch(facecolor="white", edgecolor="black", hatch="//", label=t("有雨（斜線）", "Rain (hatched)"))]
-    ax.legend(handles=handles, loc="upper right")
-    return _finish(fig, path, "步驟 4：各季節有雨／無雨的 PM2.5 分布",
-                   "Step 4: PM2.5 on rain vs. no-rain days by season",
-                   extra_note=t("箱內數字為中位數", "numbers = medians"))
 
 
 # ---------------------------------------------------------------- 步驟 5

@@ -1,0 +1,5 @@
+﻿item,variable,threshold,unit,source,definition
+靜風門檻,wind_speed,1.5,m/s,全體風速中位數,靜風：≤ 門檻；有風：> 門檻
+雨量門檻,rainfall,0,mm,config 指定,無雨：≤ 門檻；有雨：> 門檻
+高污染門檻,pm25,30,μg/m³,config 指定,高污染日：> 門檻
+WHO 24 小時建議值,pm25,15,μg/m³,config 指定,參考線與超過比例：> 門檻
